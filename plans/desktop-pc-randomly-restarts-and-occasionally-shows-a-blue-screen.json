@@ -1,0 +1,177 @@
+{
+  "issue_summary": "Desktop PC randomly restarts and occasionally shows a blue screen.",
+  "likely_causes": [
+    "Hardware failures (e.g., RAM, CPU overheating, PSU issues)",
+    "Outdated or corrupt device drivers",
+    "Corrupt system files",
+    "Software conflicts or incompatible applications",
+    "Malware or virus infection"
+  ],
+  "plan_overview": [
+    "Identify and record any Blue Screen of Death (BSOD) STOP codes.",
+    "Review system event logs for critical errors.",
+    "Ensure Windows and all device drivers are up to date.",
+    "Check for and repair corrupt system files.",
+    "Diagnose potential memory (RAM) issues.",
+    "Monitor system temperatures to rule out overheating.",
+    "Scan for and remove any malware.",
+    "Isolate software conflicts using a clean boot.",
+    "Attempt a system restore to a previous working state."
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Note the Blue Screen (BSOD) STOP Code",
+      "rationale": "The STOP code displayed on a Blue Screen of Death provides a specific hexadecimal error code that can help identify the root cause of the crash.",
+      "action": "The next time your PC encounters a blue screen, carefully note down the 'STOP code' (e.g., 0x0000007E, KERNEL_SECURITY_CHECK_FAILURE) and any associated message. If the PC restarts too quickly, you might need to disable automatic restart on system failure (search 'advanced system settings' in Windows, go to 'Startup and Recovery' settings, and uncheck 'Automatically restart').",
+      "os": "Windows",
+      "commands": [],
+      "expect": "You have successfully noted down the STOP code from the blue screen, or confirmed that no STOP code is visible before restart.",
+      "if_fails_next": "step_2"
+    },
+    {
+      "id": "step_2",
+      "title": "Check Event Viewer for Error Logs",
+      "rationale": "Windows Event Viewer records system events, including critical errors that lead to restarts or blue screens. Reviewing these logs can provide clues about what caused the issue.",
+      "action": "1. Press `Windows Key + R`, type `eventvwr.msc`, and press Enter.\n2. In the Event Viewer, navigate to `Windows Logs` > `System`.\n3. Look for 'Error' or 'Critical' events (marked with a red exclamation mark) that occurred around the time of the random restarts or blue screens. Pay attention to the 'Source' and 'Event ID' columns.\n4. Note down any recurring errors or specific details you find.",
+      "os": "Windows",
+      "commands": [
+        "eventvwr.msc"
+      ],
+      "expect": "You have reviewed the System logs in Event Viewer and noted any critical errors related to the issue.",
+      "if_fails_next": "step_3"
+    },
+    {
+      "id": "step_3",
+      "title": "Update Windows and Device Drivers",
+      "rationale": "Outdated or corrupt drivers and an outdated Windows operating system are common causes of system instability, leading to random restarts and BSODs. Ensuring everything is up-to-date can resolve many issues.",
+      "action": "1. **Update Windows:** Go to `Settings` > `Update & Security` > `Windows Update` and click 'Check for updates'. Install all available updates.\n2. **Update Drivers:**\n   a. Go to `Settings` > `System` > `About`, then click `Device Manager` under 'Related settings'.\n   b. Expand categories (e.g., 'Display adapters', 'Network adapters'). Right-click on each device and select 'Update driver' > 'Search automatically for drivers'.\n   c. For critical components like graphics cards, visit the manufacturer's website (NVIDIA, AMD, Intel) to download and install the latest drivers directly.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "Windows is fully updated, and all critical device drivers have been updated to their latest versions.",
+      "if_fails_next": "step_4"
+    },
+    {
+      "id": "step_4",
+      "title": "Run System File Checker (SFC) and DISM",
+      "rationale": "Corrupt or missing system files can lead to various Windows errors, including random restarts and blue screens. SFC and DISM are built-in tools that can scan for and repair these files.",
+      "action": "1. Press `Windows Key + X` and select `Windows PowerShell (Admin)` or `Command Prompt (Admin)`.\n2. Type `sfc /scannow` and press Enter. Let the scan complete (this may take some time).\n3. After SFC completes, if it found errors it couldn't fix, or even if it didn't, run the following DISM commands one by one, pressing Enter after each:\n   a. `DISM /Online /Cleanup-Image /CheckHealth`\n   b. `DISM /Online /Cleanup-Image /ScanHealth`\n   c. `DISM /Online /Cleanup-Image /RestoreHealth`\n4. Restart your PC after all commands have finished.",
+      "os": "Windows",
+      "commands": [
+        "sfc /scannow",
+        "DISM /Online /Cleanup-Image /CheckHealth",
+        "DISM /Online /Cleanup-Image /ScanHealth",
+        "DISM /Online /Cleanup-Image /RestoreHealth"
+      ],
+      "expect": "SFC and DISM scans have completed, and any corrupt system files have been repaired or reported.",
+      "if_fails_next": "step_5"
+    },
+    {
+      "id": "step_5",
+      "title": "Check for RAM Issues with Windows Memory Diagnostic",
+      "rationale": "Faulty or failing RAM (Random Access Memory) is a very common cause of random restarts, BSODs, and other system instability issues. The Windows Memory Diagnostic tool can help identify problems with your RAM.",
+      "action": "1. Press `Windows Key + R`, type `mdsched.exe`, and press Enter.\n2. Select 'Restart now and check for problems (recommended)'.\n3. Your PC will restart and run the memory diagnostic tool. This process can take several minutes.\n4. After the test, your PC will restart again. Check the notification area or Event Viewer (under `Windows Logs` > `System`, look for 'MemoryDiagnostic' source) for the test results.",
+      "os": "Windows",
+      "commands": [
+        "mdsched.exe"
+      ],
+      "expect": "The Windows Memory Diagnostic tool has completed its scan, and you have checked the results for any reported memory issues.",
+      "if_fails_next": "step_6"
+    },
+    {
+      "id": "step_6",
+      "title": "Monitor System Temperatures",
+      "rationale": "Overheating components, especially the CPU or GPU, can cause a PC to randomly shut down or restart to prevent damage. Monitoring temperatures can help identify if this is the cause.",
+      "action": "1. Download and install a reliable temperature monitoring tool (e.g., HWMonitor, Core Temp, Speccy). \n2. Run the tool and observe your CPU and GPU temperatures, especially when performing tasks that typically cause the restarts or blue screens.\n3. Note if temperatures exceed safe operating limits (e.g., CPU consistently above 80-90\u00b0C under load). Ensure your laptop's vents are clear and not obstructed.",
+      "os": "Any",
+      "commands": [],
+      "expect": "You have monitored your system's CPU and GPU temperatures and determined if overheating is a potential factor.",
+      "if_fails_next": "step_7"
+    },
+    {
+      "id": "step_7",
+      "title": "Adjust Power Settings",
+      "rationale": "Aggressive power management settings can sometimes cause instability or unexpected shutdowns, especially if components are not receiving adequate power or are transitioning states too quickly.",
+      "action": "1. Press `Windows Key + R`, type `powercfg.cpl`, and press Enter.\n2. Select a 'Balanced' or 'High Performance' power plan if you are currently on a 'Power saver' plan.\n3. Click 'Change plan settings' next to your chosen plan, then 'Change advanced power settings'.\n4. Expand 'Processor power management' and ensure 'Minimum processor state' is not set too low (e.g., 5% or 10%). Also, check 'Hard disk' > 'Turn off hard disk after' and set it to a higher value or 'Never' for testing.",
+      "os": "Windows",
+      "commands": [
+        "powercfg.cpl"
+      ],
+      "expect": "You have reviewed and adjusted your power plan settings to ensure they are not contributing to system instability.",
+      "if_fails_next": "step_8"
+    },
+    {
+      "id": "step_8",
+      "title": "Scan for Malware",
+      "rationale": "Malware can interfere with system processes, corrupt files, and cause instability, leading to random restarts and BSODs.",
+      "action": "1. Open `Windows Security` (search for it in the Start menu).\n2. Go to `Virus & threat protection`.\n3. Click on `Scan options` and select `Full scan`.\n4. Click `Scan now` and allow the scan to complete. This can take a long time.\n5. Follow any prompts to remove or quarantine detected threats.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "A full malware scan has been completed, and any detected threats have been addressed.",
+      "if_fails_next": "step_9"
+    },
+    {
+      "id": "step_9",
+      "title": "Perform a Clean Boot",
+      "rationale": "A clean boot starts Windows with a minimal set of drivers and startup programs. This helps eliminate software conflicts as a cause of the random restarts and BSODs.",
+      "action": "1. Press `Windows Key + R`, type `msconfig`, and press Enter.\n2. Go to the `Services` tab, check 'Hide all Microsoft services', and then click 'Disable all'.\n3. Go to the `Startup` tab, click 'Open Task Manager'. In Task Manager, disable all startup items one by one.\n4. Close Task Manager, click 'OK' in System Configuration, and restart your PC.\n5. If the issue stops, re-enable services and startup items one by one (restarting after each) to identify the culprit.",
+      "os": "Windows",
+      "commands": [
+        "msconfig"
+      ],
+      "expect": "You have performed a clean boot and observed if the random restarts or blue screens persist. If the issue is resolved, you are in the process of identifying the conflicting software.",
+      "if_fails_next": "step_10"
+    },
+    {
+      "id": "step_10",
+      "title": "Perform a System Restore",
+      "rationale": "If the issue started recently after a software installation or system change, System Restore can revert your system files and settings to a previous point in time when your PC was working correctly, without affecting your personal files.",
+      "action": "1. Press `Windows Key + R`, type `rstrui.exe`, and press Enter.\n2. Click 'Next' and choose a restore point from before the issue started. If no restore points are visible, check 'Show more restore points'.\n3. Click 'Next' and then 'Finish' to start the restore process. Your PC will restart.",
+      "os": "Windows",
+      "commands": [
+        "rstrui.exe"
+      ],
+      "expect": "Your system has been successfully restored to a previous working state, and the random restarts/blue screens are no longer occurring.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Check all power cables and internal component connections (if comfortable opening the case).",
+    "Ensure the laptop's cooling vents are not blocked and the fan is running.",
+    "Recall any recent hardware changes, software installations, or driver updates that might have preceded the issue."
+  ],
+  "diagnostics_to_collect": [
+    "Specific STOP codes from any Blue Screen of Death (BSOD) events.",
+    "Relevant 'Error' or 'Critical' entries from the Windows Event Viewer (System and Application logs), including Source and Event ID.",
+    "System Information report (`msinfo32`).",
+    "CPU and GPU temperature readings under load.",
+    "Results from Windows Memory Diagnostic."
+  ],
+  "resolution_criteria": [
+    "The PC operates stably without any random restarts or blue screens for a sustained period (e.g., 24-48 hours) under normal usage conditions.",
+    "The user can perform all typical tasks without encountering system crashes."
+  ],
+  "escalation_criteria": [
+    "The issue persists after completing all troubleshooting steps outlined in the plan.",
+    "Hardware failure is strongly suspected (e.g., confirmed RAM issues, persistent overheating despite cleaning, or other component failures).",
+    "The user is uncomfortable performing any of the recommended steps or requires hands-on assistance.",
+    "The PC fails to boot into Windows at all."
+  ],
+  "safety_notes": [
+    "Always back up important data regularly to prevent loss in case of system failure.",
+    "When working inside a PC, be mindful of static electricity and sharp edges. If you are not comfortable, seek professional help.",
+    "Do not attempt to physically repair or replace internal components unless you are qualified and understand the risks."
+  ],
+  "sources": [
+    "RAG-source: What is Blue Screen of Death (BSOD)?",
+    "RAG-source: My PC restarts randomly with no BSOD or anything.",
+    "RAG-source: Why does my PC keep restarting and have random blue screen errors after my CPU sink was unscrewed?",
+    "Microsoft Support documentation for Windows troubleshooting."
+  ],
+  "assumptions": [
+    "The user has basic computer literacy and administrative access to the Windows laptop.",
+    "The issue is primarily software-related or a minor hardware issue that can be diagnosed with built-in tools.",
+    "The laptop is able to boot into Windows, at least intermittently, to perform the troubleshooting steps."
+  ],
+  "confidence": 0.9
+}

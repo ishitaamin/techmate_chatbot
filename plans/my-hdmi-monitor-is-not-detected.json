@@ -1,0 +1,106 @@
+{
+  "issue_summary": "HDMI monitor not detected on a Windows laptop.",
+  "likely_causes": [
+    "Incorrect input selection on the monitor.",
+    "Faulty HDMI cable.",
+    "Faulty HDMI port (laptop or monitor).",
+    "Outdated or corrupted graphics drivers.",
+    "Incorrect display settings in Windows.",
+    "Temporary software glitch."
+  ],
+  "plan_overview": [
+    "Check physical connections and monitor input.",
+    "Restart your laptop and monitor.",
+    "Update or reinstall graphics drivers.",
+    "Check Windows display settings.",
+    "Test with different HDMI cable, monitor, or laptop port."
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Check Physical Connections and Monitor Input",
+      "rationale": "Loose connections or incorrect input selection on the monitor are common and easy fixes that can prevent detection.",
+      "action": "Ensure the HDMI cable is securely plugged into both your laptop's HDMI port and your monitor's HDMI input. Then, use your monitor's on-screen menu to select the correct HDMI input source.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The monitor should display an image from your laptop, or at least a 'No Signal' message indicating a connection, rather than 'Cable Not Connected' or similar.",
+      "if_fails_next": "step_2"
+    },
+    {
+      "id": "step_2",
+      "title": "Restart Your Laptop and Monitor",
+      "rationale": "A simple restart can resolve temporary software glitches, refresh hardware detection, and clear any communication errors between devices.",
+      "action": "Turn off your laptop and monitor completely. Unplug the HDMI cable from both devices. Wait for about 30 seconds. Then, plug the HDMI cable back in securely, turn on your monitor, and finally turn on your laptop.",
+      "os": "Any",
+      "commands": [],
+      "expect": "Your monitor should be detected by your laptop and display your screen.",
+      "if_fails_next": "step_3"
+    },
+    {
+      "id": "step_3",
+      "title": "Update or Reinstall Graphics Drivers",
+      "rationale": "Outdated, corrupted, or incompatible graphics drivers are a frequent cause of external display detection issues on Windows.",
+      "action": "1. Right-click the Start button and select 'Device Manager'.\n2. Expand 'Display adapters'.\n3. Right-click on your graphics card (e.g., Intel HD Graphics, NVIDIA GeForce, AMD Radeon) and select 'Update driver'. Choose 'Search automatically for updated driver software'.\n4. If that doesn't work, right-click your graphics card again and select 'Uninstall device'. **Do NOT check the box to 'Delete the driver software for this device'.**\n5. Restart your laptop. Windows will usually reinstall the driver automatically upon reboot.\n6. For the most up-to-date drivers, visit your laptop manufacturer's support website or the graphics card manufacturer's website (NVIDIA, AMD, Intel) to download and install the latest drivers manually.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "After updating/reinstalling drivers and restarting, your monitor should be detected and function correctly.",
+      "if_fails_next": "step_4"
+    },
+    {
+      "id": "step_4",
+      "title": "Check Windows Display Settings",
+      "rationale": "Windows might not be configured to extend or duplicate your display to the external monitor, even if the hardware is detected.",
+      "action": "1. Press the `Windows key + P` simultaneously to open the Project menu.\n2. Try selecting 'Duplicate' or 'Extend' to see if your monitor is detected.\n3. If that doesn't work, right-click on an empty area of your desktop and select 'Display settings'.\n4. Under the 'Multiple displays' section, click the 'Detect' button. If your monitor appears, select it and ensure the display mode is set correctly (e.g., 'Extend these displays' or 'Duplicate these displays').",
+      "os": "Windows",
+      "commands": [],
+      "expect": "Your monitor should be detected and display content according to the selected display setting.",
+      "if_fails_next": "step_5"
+    },
+    {
+      "id": "step_5",
+      "title": "Test with Different HDMI Cable, Monitor, or Laptop Port",
+      "rationale": "This step helps isolate whether the problem lies with the HDMI cable, the monitor's HDMI port, or your laptop's HDMI port.",
+      "action": "1. **Try a different HDMI cable:** If you have another HDMI cable, swap it out and test again.\n2. **Try a different monitor or TV:** Connect your laptop to another known-working monitor or a TV using the HDMI cable.\n3. **Try a different HDMI port on the monitor (if available):** If your monitor has multiple HDMI inputs, try connecting to a different one.\n4. **Try another display output on the laptop (if available):** If your laptop has other display output options (e.g., USB-C with a display adapter, DisplayPort), try connecting to your monitor using one of those.",
+      "os": "Any",
+      "commands": [],
+      "expect": "By systematically swapping components, you should be able to identify if the fault is with the cable, the monitor, or your laptop's HDMI port.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Is the HDMI cable securely connected at both ends?",
+    "Is the monitor powered on?",
+    "Is the monitor's input source set to the correct HDMI port?",
+    "Have you tried restarting both the laptop and the monitor?"
+  ],
+  "diagnostics_to_collect": [
+    "Laptop model and operating system version.",
+    "Monitor model.",
+    "Graphics card model and driver version.",
+    "Results of testing with different cables, monitors, or laptop ports.",
+    "Any specific error messages displayed on the monitor or laptop."
+  ],
+  "resolution_criteria": [
+    "The HDMI monitor is detected by the laptop.",
+    "The monitor displays the laptop's screen correctly.",
+    "The user can successfully extend or duplicate their display to the external monitor."
+  ],
+  "escalation_criteria": [
+    "All troubleshooting steps have been followed without resolving the issue.",
+    "The issue is confirmed to be a hardware fault with the laptop's HDMI port.",
+    "The user is uncomfortable performing any of the suggested steps."
+  ],
+  "safety_notes": [
+    "Always handle cables and ports gently to avoid physical damage.",
+    "Ensure devices are powered off before unplugging or plugging in cables, especially power cables, to prevent electrical issues."
+  ],
+  "sources": [
+    "RAG-source"
+  ],
+  "assumptions": [
+    "The user has a Windows laptop.",
+    "The monitor and HDMI cable were previously working or are known to be functional with another device.",
+    "The user has basic computer literacy to follow instructions."
+  ],
+  "confidence": 0.9
+}

@@ -1,0 +1,118 @@
+{
+  "issue_summary": "The Touch Bar on your MacBook Pro is not working.",
+  "likely_causes": [
+    "An application bug or conflict",
+    "Outdated macOS software",
+    "A process hogging system resources",
+    "Corrupted system processes related to the Touch Bar",
+    "User-specific settings or corrupted user files",
+    "Hardware malfunction (less likely initially)"
+  ],
+  "plan_overview": [
+    "Perform basic system restarts.",
+    "Ensure macOS is up to date.",
+    "Reset the Touch Bar's core processes.",
+    "Check for resource-intensive applications.",
+    "Isolate the issue using Safe Mode and a new user account.",
+    "If software steps fail, consider hardware diagnosis."
+  ],
+  "steps": [
+    {
+      "id": "restart_mac",
+      "title": "Restart Your MacBook Pro",
+      "rationale": "A simple restart can often resolve temporary software glitches and refresh system processes that might be affecting the Touch Bar.",
+      "action": "Click the Apple menu (\uf8ff) in the top-left corner of your screen, then select 'Restart...'. Confirm the restart.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "Your Mac will restart. After it boots up, check if the Touch Bar is functioning correctly.",
+      "if_fails_next": "check_macos_updates"
+    },
+    {
+      "id": "check_macos_updates",
+      "title": "Check for macOS Updates",
+      "rationale": "Outdated macOS can lead to compatibility issues and bugs that affect hardware components like the Touch Bar. Keeping your system updated ensures you have the latest fixes and improvements.",
+      "action": "Go to System Settings (or System Preferences on older macOS versions) > General > Software Update. If an update is available, download and install it. Your Mac may restart during this process.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "macOS is updated to the latest version, or confirmed to be up to date. Test the Touch Bar after any updates and restarts.",
+      "if_fails_next": "reset_touchbar"
+    },
+    {
+      "id": "reset_touchbar",
+      "title": "Reset the Touch Bar Process",
+      "rationale": "The Touch Bar is controlled by specific system processes (TouchBarServer and ControlStrip). Restarting these processes can resolve software-related glitches without restarting the entire Mac.",
+      "action": "Open Terminal (you can find it in Applications > Utilities > Terminal, or search for it using Spotlight by pressing Command + Space and typing 'Terminal'). Enter the following commands one by one, pressing Enter after each. You may be prompted for your administrator password:\n1. `sudo pkill TouchBarServer;`\n2. `sudo killall ControlStrip;`",
+      "os": "macOS",
+      "commands": [
+        "sudo pkill TouchBarServer;",
+        "sudo killall ControlStrip;"
+      ],
+      "expect": "The Touch Bar should briefly disappear and then reappear, hopefully functioning correctly. Test its functionality.",
+      "if_fails_next": "check_activity_monitor"
+    },
+    {
+      "id": "check_activity_monitor",
+      "title": "Check Activity Monitor for Issues",
+      "rationale": "A process or application hogging system resources can sometimes interfere with other system components, including the Touch Bar. Identifying and quitting such processes can resolve the issue.",
+      "action": "Open Activity Monitor (Applications > Utilities > Activity Monitor). Click on the 'CPU' tab and sort by '% CPU' to see which processes are using the most resources. Look for any applications or processes that are consistently using a very high percentage of CPU. If you find one that seems problematic and is not essential, select it and click the 'X' button in the toolbar to quit it (you may need to 'Force Quit'). Then, test the Touch Bar.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "No processes are excessively hogging CPU, or problematic processes are identified and quit. The Touch Bar might start working after quitting a problematic process.",
+      "if_fails_next": "test_safe_mode"
+    },
+    {
+      "id": "test_safe_mode",
+      "title": "Start Your Mac in Safe Mode",
+      "rationale": "Safe Mode starts your Mac with only essential software, disabling third-party extensions and login items. If the Touch Bar works in Safe Mode, it indicates that a third-party application or startup item is causing the conflict.",
+      "action": "To start in Safe Mode:\n*   **For Apple Silicon (M1/M2/M3 Macs):** Shut down your Mac. Press and hold the power button until 'Loading startup options' appears. Select your startup disk, then press and hold the Shift key while clicking 'Continue in Safe Mode.'\n*   **For Intel-based Macs:** Restart your Mac, then immediately press and hold the Shift key. Release it when you see the login window.\nOnce in Safe Mode, test the Touch Bar. Then, restart your Mac normally to exit Safe Mode.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "Your Mac starts in Safe Mode. If the Touch Bar works in Safe Mode, it suggests a third-party software conflict. If it still doesn't work, the issue is likely system-wide or hardware-related.",
+      "if_fails_next": "create_new_user"
+    },
+    {
+      "id": "create_new_user",
+      "title": "Create a New User Account",
+      "rationale": "User-specific settings or corrupted user files can sometimes cause issues that don't affect other users on the same Mac. Testing in a new user account helps determine if the problem is confined to your current user profile.",
+      "action": "Go to System Settings (or System Preferences) > Users & Groups. Click the '+' button to add a new user (choose 'Administrator' type for testing purposes). Log out of your current account (Apple menu > Log Out [Your Name]) and log into the newly created account. Test the Touch Bar in this new user environment.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "A new user account is created and logged into. If the Touch Bar works in the new account, the issue is likely with your original user profile. If it still doesn't work, the problem is system-wide or hardware-related.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Is the Touch Bar completely blank, or does it show some elements but not respond to touch?",
+    "Does the Touch Bar light up at all?",
+    "Have you recently installed any new software or made significant system changes?",
+    "Does the Touch Bar respond to touch but not display anything (as mentioned in some user reports)?"
+  ],
+  "diagnostics_to_collect": [
+    "Your MacBook Pro model and year (e.g., MacBook Pro 13-inch, 2019).",
+    "Your current macOS version (e.g., macOS Ventura 13.0).",
+    "Any specific error messages or unusual behavior observed.",
+    "Whether the Touch Bar shows any signs of life (e.g., backlight, haptic feedback when touched, even if blank)."
+  ],
+  "resolution_criteria": [
+    "The Touch Bar functions normally and consistently, displaying controls and responding to touch input as expected."
+  ],
+  "escalation_criteria": [
+    "None of the provided troubleshooting steps resolve the issue.",
+    "The issue appears to be hardware-related (e.g., physical damage, no response even after all software resets and testing in Safe Mode/new user account).",
+    "You are uncomfortable performing any of the suggested steps."
+  ],
+  "safety_notes": [
+    "Always back up your important data before performing major system changes or updates.",
+    "When using Terminal commands, ensure they are typed exactly as provided to avoid unintended system changes.",
+    "If you suspect a hardware issue, avoid attempting physical repairs yourself, as this can void warranties or cause further damage."
+  ],
+  "sources": [
+    "RAG-source"
+  ],
+  "assumptions": [
+    "The user has administrative access to their MacBook Pro.",
+    "The issue is primarily software-related, as this is a common cause for Touch Bar malfunctions.",
+    "There is no obvious physical damage to the Touch Bar or the MacBook Pro."
+  ],
+  "confidence": 0.9
+}

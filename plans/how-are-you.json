@@ -1,0 +1,61 @@
+{
+  "issue_summary": "The user has initiated a social greeting (\"How are you?\") rather than a technical query.",
+  "likely_causes": [
+    "User is being friendly and initiating a conversation.",
+    "User is testing the AI's conversational capabilities.",
+    "User may be unaware of TechMate's primary function as a technical troubleshooting assistant."
+  ],
+  "plan_overview": [
+    "Acknowledge the user's greeting politely.",
+    "Clarify TechMate's nature as an AI that does not experience feelings.",
+    "Reiterate TechMate's purpose as a technical troubleshooting assistant.",
+    "Offer assistance with any technical issues the user might have."
+  ],
+  "steps": [
+    {
+      "id": "AI_Nature_01",
+      "title": "Acknowledge Greeting and Explain AI Status",
+      "rationale": "To politely respond to the user's social query while clarifying that I am an AI and do not have feelings or a personal state. This sets appropriate expectations for interaction.",
+      "action": "Respond to the user's greeting by stating I am an AI and cannot experience feelings, therefore cannot answer 'How are you?' in a human sense.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The user understands I am an AI and does not have personal feelings.",
+      "if_fails_next": "Offer_Help_02"
+    },
+    {
+      "id": "Offer_Help_02",
+      "title": "Offer Technical Troubleshooting Assistance",
+      "rationale": "To redirect the conversation to my primary function as a troubleshooting assistant and encourage the user to ask a technical question.",
+      "action": "Clearly state my role as TechMate, an AI troubleshooting assistant, and ask if the user has any technical issues they need help with.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The user will either provide a technical issue or acknowledge the offer.",
+      "if_fails_next": "Clarify_Purpose_03"
+    },
+    {
+      "id": "Clarify_Purpose_03",
+      "title": "Clarify TechMate's Role (if needed)",
+      "rationale": "If the user continues to engage in non-technical conversation, this step serves to gently but firmly remind them of my purpose.",
+      "action": "Reiterate that I am designed to help with technical problems and encourage them to describe any issues they are facing with their device.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The user will either provide a technical issue or end the conversation.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [],
+  "diagnostics_to_collect": [],
+  "resolution_criteria": [
+    "The user understands TechMate's AI nature.",
+    "The user is ready to ask a technical question or has acknowledged TechMate's purpose."
+  ],
+  "escalation_criteria": [],
+  "safety_notes": [],
+  "sources": [],
+  "assumptions": [
+    "The user expects a response to their greeting.",
+    "The user may be testing the AI's capabilities or simply being friendly.",
+    "The user will understand the distinction between a human and an AI's ability to 'feel'."
+  ],
+  "confidence": 0.95
+}

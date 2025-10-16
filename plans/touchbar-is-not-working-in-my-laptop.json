@@ -1,0 +1,49 @@
+{
+  "issue_summary": "The user's laptop Touch Bar is reported as not working.",
+  "likely_causes": [
+    "Misunderstanding of hardware features: Touch Bars are exclusive to Apple MacBook Pro models and are not a standard feature on Windows laptops.",
+    "Incorrect operating system identification by the user."
+  ],
+  "plan_overview": [
+    "Clarify the laptop's make, model, and confirmed operating system to ensure accurate troubleshooting."
+  ],
+  "steps": [
+    {
+      "id": "clarify_os_and_model",
+      "title": "Confirm Laptop Model and Operating System",
+      "rationale": "Touch Bars are a feature exclusive to Apple MacBook Pro laptops. If your laptop is running Windows, it would not typically have a Touch Bar. We need to confirm your laptop's make, model, and operating system to provide accurate assistance.",
+      "action": "Please tell me the exact make and model of your laptop, and confirm that it is running Windows.",
+      "os": "Any",
+      "commands": [],
+      "expect": "User provides laptop make, model, and confirms OS.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Verify the laptop's brand and model to confirm if it is an Apple MacBook Pro, which is the only type of laptop that includes a Touch Bar.",
+    "Confirm the operating system currently installed on the laptop."
+  ],
+  "diagnostics_to_collect": [
+    "Laptop make and model.",
+    "Confirmed operating system (e.g., Windows 10, Windows 11, macOS)."
+  ],
+  "resolution_criteria": [
+    "The user understands that Touch Bars are specific to Apple MacBook Pro laptops and are not found on Windows laptops.",
+    "The user provides correct information about their laptop's make, model, and operating system, allowing for appropriate troubleshooting if a different issue is present."
+  ],
+  "escalation_criteria": [
+    "The user insists their Windows laptop has a Touch Bar, indicating a potential misunderstanding or a highly customized, non-standard setup that requires further investigation beyond typical troubleshooting.",
+    "The user is unable to provide the requested laptop make, model, or OS information."
+  ],
+  "safety_notes": [
+    "No physical actions are required at this stage, so no specific safety notes apply."
+  ],
+  "sources": [
+    "RAG-source"
+  ],
+  "assumptions": [
+    "The user's laptop is running Windows as stated in the context.",
+    "The user is referring to the Apple Touch Bar feature."
+  ],
+  "confidence": 0.2
+}

@@ -1,0 +1,136 @@
+{
+  "issue_summary": "The user's MacBook M2 Touch Bar is reported as not working. This could manifest as the Touch Bar being completely black, unresponsive, or not displaying the expected controls.",
+  "likely_causes": [
+    "An application bug interfering with the Touch Bar.",
+    "Outdated macOS software.",
+    "A process hogging system resources, affecting Touch Bar functionality.",
+    "Incorrect Touch Bar settings.",
+    "Temporary system glitches or corrupted temporary files.",
+    "Overheating of the MacBook.",
+    "A software issue with the Touch Bar server or Control Strip processes.",
+    "Hardware malfunction (less likely, but possible)."
+  ],
+  "plan_overview": [
+    "Verify Touch Bar settings to ensure it's configured correctly.",
+    "Perform a system restart to clear temporary issues.",
+    "Reset the Touch Bar and Control Strip processes via Terminal.",
+    "Check for and install any available macOS updates.",
+    "Test the Touch Bar functionality in macOS Safe Mode.",
+    "Check for potential overheating issues.",
+    "Test with a new user account to rule out user-specific configurations.",
+    "If all software steps fail, consider a hardware issue."
+  ],
+  "steps": [
+    {
+      "id": "1",
+      "title": "Verify Touch Bar Settings",
+      "rationale": "Incorrect settings can make it appear as though the Touch Bar is not working or not displaying the expected controls. This is a quick and easy first check.",
+      "action": "Go to System Settings > Keyboard. Click 'Touch Bar Settings'. In the window that pops up, choose 'App Controls' from the dropdown menu next to 'Touch Bar shows' and ensure 'Show Control Strip' is toggled on.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The Touch Bar should display the Control Strip and respond to touches. If it was already set correctly, proceed to the next step.",
+      "if_fails_next": "2"
+    },
+    {
+      "id": "2",
+      "title": "Restart Your MacBook",
+      "rationale": "Restarting your Mac can resolve many temporary software glitches, clear out temporary files, and on Macs with Apple silicon, it checks your boot disk for errors. It's a fundamental troubleshooting step.",
+      "action": "Click the Apple menu (\uf8ff) in the top-left corner of your screen and select 'Restart...'. Confirm the restart.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "Your MacBook should restart, and upon logging back in, the Touch Bar should function correctly.",
+      "if_fails_next": "3"
+    },
+    {
+      "id": "3",
+      "title": "Reset Touch Bar and Control Strip Processes",
+      "rationale": "The Touch Bar and Control Strip run as separate processes. If these processes crash or become unresponsive, resetting them can often restore functionality without a full system restart.",
+      "action": "Open 'Terminal' (you can find it in Applications/Utilities or by searching with Spotlight - Command + Space). Enter the following commands one by one, pressing Enter after each. You may be prompted for your administrator password after the first command.",
+      "os": "macOS",
+      "commands": [
+        "sudo pkill TouchBarServer;",
+        "sudo killall ControlStrip;"
+      ],
+      "expect": "The Touch Bar should briefly go blank and then reappear, hopefully with full functionality restored.",
+      "if_fails_next": "4"
+    },
+    {
+      "id": "4",
+      "title": "Check for macOS Updates",
+      "rationale": "Outdated macOS can lead to various software bugs, including issues with hardware components like the Touch Bar. Keeping your system up-to-date ensures you have the latest fixes and improvements.",
+      "action": "Go to System Settings > General > Software Update. If an update is available, download and install it. Ensure your MacBook is connected to power and has a stable internet connection.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "Your macOS should be updated to the latest version. After the update and restart, the Touch Bar should function correctly.",
+      "if_fails_next": "5"
+    },
+    {
+      "id": "5",
+      "title": "Test in Safe Mode",
+      "rationale": "Safe Mode starts your Mac with only essential software, preventing third-party applications and login items from loading. This helps determine if the issue is caused by third-party software.",
+      "action": "1. Shut down your Mac completely.\n2. Press and hold the power button until you see 'Loading startup options'.\n3. Select your startup disk, then press and hold the Shift key while clicking 'Continue in Safe Mode'.\n4. Log in to your Mac. Test the Touch Bar functionality. Then, restart your Mac normally to exit Safe Mode and test again.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "If the Touch Bar works in Safe Mode but not in normal mode, a third-party application or login item is likely causing the conflict. If it doesn't work in Safe Mode, the issue is likely with macOS itself or hardware.",
+      "if_fails_next": "6"
+    },
+    {
+      "id": "6",
+      "title": "Check for Overheating",
+      "rationale": "Overheating can cause various components, including the Touch Bar, to malfunction or become unresponsive as a protective measure. Closing resource-intensive applications can help cool down the system.",
+      "action": "Close all resource-hungry applications (e.g., video editors, games, virtual machines). Let your MacBook cool down for 15-30 minutes. Then, try using the Touch Bar again.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "If overheating was the cause, the Touch Bar should resume normal operation after the Mac has cooled down.",
+      "if_fails_next": "7"
+    },
+    {
+      "id": "7",
+      "title": "Create a New User Account",
+      "rationale": "User-specific settings or corrupted user profiles can sometimes cause issues. Testing in a new user account helps determine if the problem is system-wide or confined to your current user profile.",
+      "action": "1. Go to System Settings > Users & Groups.\n2. Click 'Add Account...' (you may need to click the unlock icon and enter your password).\n3. Create a new 'Standard' user account with a temporary name and password.\n4. Log out of your current account and log in to the new user account.\n5. Test the Touch Bar functionality in the new account.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "If the Touch Bar works in the new user account, the issue is related to your original user profile. If it still doesn't work, the problem is system-wide or hardware-related.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Ensure your MacBook is not excessively hot.",
+    "Check if the Touch Bar is completely black or just unresponsive to touch.",
+    "Verify that 'Show Control Strip' is enabled in Keyboard settings."
+  ],
+  "diagnostics_to_collect": [
+    "Exact macOS version (System Settings > General > About).",
+    "Any recent software installations or updates before the issue started.",
+    "Whether the Touch Bar shows any display at all (e.g., brightness/volume controls when pressed, even if unresponsive).",
+    "Output from Console.app related to 'TouchBarServer' or 'ControlStrip' processes."
+  ],
+  "resolution_criteria": [
+    "The MacBook M2 Touch Bar consistently displays the correct controls and responds to user input as expected.",
+    "The issue does not reoccur after normal usage."
+  ],
+  "escalation_criteria": [
+    "The Touch Bar remains unresponsive or black after completing all troubleshooting steps.",
+    "The issue is identified as a hardware problem (e.g., after testing in Safe Mode and a new user account).",
+    "Any physical damage to the Touch Bar is observed.",
+    "The user is uncomfortable performing advanced troubleshooting steps."
+  ],
+  "safety_notes": [
+    "Always back up important data before performing major system changes or updates.",
+    "Ensure your MacBook is on a stable, flat surface to prevent overheating.",
+    "Only use commands in Terminal that are explicitly provided and understood.",
+    "Do not attempt to open your MacBook or perform hardware repairs yourself, as this can void your warranty and cause further damage."
+  ],
+  "sources": [
+    "RAG-source: Why is my MacBook Touch Bar not working?",
+    "RAG-source: Touch Bar on MacBook not working - Not sh\u2026 - Apple Community",
+    "RAG-source: How to fix it when your MacBook Touch Bar is not working"
+  ],
+  "assumptions": [
+    "The user's device is indeed a MacBook M2 running macOS, despite the user context indicating 'Windows laptop' and 'Windows OS'. The query 'macbook m2 touchbar is not working' is taken as the primary indicator of the actual device and issue.",
+    "The user has basic familiarity with macOS navigation (System Settings, Terminal).",
+    "The Touch Bar was previously working correctly."
+  ],
+  "confidence": 0.9
+}

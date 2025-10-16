@@ -1,0 +1,110 @@
+{
+  "issue_summary": "The user's phone is unable to connect to Wi-Fi networks.",
+  "likely_causes": [
+    "Temporary network glitch on the phone or router.",
+    "Corrupted Wi-Fi network settings on the phone.",
+    "Router/modem malfunction or temporary issue.",
+    "Software bug on the phone affecting network connectivity.",
+    "Incorrect Wi-Fi password or authentication issues."
+  ],
+  "plan_overview": [
+    "Start with basic phone network resets (Airplane Mode, phone restart).",
+    "Address specific Wi-Fi network settings on the phone (forget and reconnect, reset network settings).",
+    "Troubleshoot the Wi-Fi router/modem.",
+    "Collect diagnostics if the issue persists."
+  ],
+  "steps": [
+    {
+      "id": "1",
+      "title": "Toggle Airplane Mode",
+      "rationale": "Turning Airplane Mode on and then off can reset the phone's wireless radios, often resolving minor connectivity glitches without a full restart.",
+      "action": "1. Open your phone's 'Settings' app.\n2. Locate 'Network & Internet' or 'Connections' (the exact path may vary by phone model and OS).\n3. Find 'Airplane mode' and turn it ON.\n4. Wait for at least 10 seconds.\n5. Turn 'Airplane mode' OFF.\n6. Attempt to connect to Wi-Fi again.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The phone's Wi-Fi connection should re-establish, or the phone should be able to see and attempt to connect to Wi-Fi networks.",
+      "if_fails_next": "2"
+    },
+    {
+      "id": "2",
+      "title": "Restart Your Phone",
+      "rationale": "A simple reboot can clear temporary software bugs, system glitches, or memory issues that might be affecting the phone's Wi-Fi functionality.",
+      "action": "1. Press and hold your phone's power button until the power options appear.\n2. Select 'Restart' or 'Power off' and then power it back on after a few seconds.\n3. Once the phone has fully restarted, try connecting to Wi-Fi.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The phone restarts successfully, and the Wi-Fi connection is restored or can be established.",
+      "if_fails_next": "3"
+    },
+    {
+      "id": "3",
+      "title": "Forget and Reconnect to Wi-Fi Network",
+      "rationale": "This action clears the phone's stored network profile for that specific Wi-Fi network, including any potentially corrupted settings or incorrect passwords, forcing a fresh connection attempt.",
+      "action": "1. Go to your phone's 'Settings' app.\n2. Tap on 'Network & Internet' or 'Connections', then 'Wi-Fi'.\n3. Tap on the Wi-Fi network you are trying to connect to.\n4. Select 'Forget' or 'Remove this network'.\n5. Scan for available networks again, select the desired Wi-Fi network, and re-enter the password carefully.\n6. Attempt to connect.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The phone successfully connects to the Wi-Fi network after re-entering the credentials.",
+      "if_fails_next": "4"
+    },
+    {
+      "id": "4",
+      "title": "Reset Network Settings on Phone",
+      "rationale": "Resetting network settings restores all network-related configurations (Wi-Fi, Bluetooth, cellular data, VPNs) to their factory defaults. This can resolve deeper configuration issues that might be preventing Wi-Fi connectivity.",
+      "action": "1. Go to your phone's 'Settings' app.\n2. Search for 'Reset network settings' or navigate to 'System' > 'Reset options' > 'Reset Wi-Fi, mobile & Bluetooth' (Android) or 'General' > 'Transfer or Reset iPhone' > 'Reset' > 'Reset Network Settings' (iOS).\n3. Confirm the reset. You may need to enter your phone's passcode.\n4. After the reset, you will need to re-enter all Wi-Fi passwords and re-pair any Bluetooth devices.\n5. Try connecting to your Wi-Fi network again.",
+      "os": "Any",
+      "commands": [],
+      "expect": "Network settings are reset, and the phone can now connect to Wi-Fi.",
+      "if_fails_next": "5"
+    },
+    {
+      "id": "5",
+      "title": "Restart Your Wi-Fi Router/Modem",
+      "rationale": "Rebooting your router and modem can resolve issues with the Wi-Fi access point itself, such as IP address conflicts, temporary firmware glitches, or overloaded connections, which often cause connectivity problems for all devices.",
+      "action": "1. Locate your Wi-Fi router and modem (if they are separate devices).\n2. Unplug both devices from their power outlets.\n3. Wait for at least 30 seconds.\n4. Plug the modem back in first, and wait for its indicator lights to stabilize (usually 1-2 minutes).\n5. Plug the router back in, and wait for its indicator lights to stabilize (another 1-2 minutes).\n6. Once both devices are fully booted, try connecting your phone to the Wi-Fi network.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The Wi-Fi network becomes available and stable, and the phone can successfully connect and access the internet.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Is Wi-Fi enabled on your phone?",
+    "Is your phone's Airplane Mode turned off?",
+    "Is the specific Wi-Fi network you're trying to connect to visible in your phone's Wi-Fi settings?",
+    "Can other devices (e.g., another phone, tablet, or computer) connect to the same Wi-Fi network successfully?",
+    "Are you entering the correct Wi-Fi password (case-sensitive)?",
+    "Is your phone's software up to date?"
+  ],
+  "diagnostics_to_collect": [
+    "The exact error message displayed on the phone when attempting to connect (if any).",
+    "The make and model of the phone and its operating system version (e.g., Android 13, iOS 17).",
+    "Whether the phone can connect to *any* other Wi-Fi network (e.g., a public hotspot or a friend's Wi-Fi).",
+    "Whether other devices can connect to the problematic Wi-Fi network.",
+    "The make and model of the Wi-Fi router/modem."
+  ],
+  "resolution_criteria": [
+    "The user's phone successfully connects to the desired Wi-Fi network.",
+    "The phone has stable internet access through the Wi-Fi connection."
+  ],
+  "escalation_criteria": [
+    "If all troubleshooting steps fail and other devices can connect to the Wi-Fi network, indicating a phone-specific issue.",
+    "If the phone can connect to other Wi-Fi networks but not a specific one, suggesting an issue with that particular network's configuration or router.",
+    "If no devices can connect to the Wi-Fi network, suggesting an issue with the router, modem, or Internet Service Provider (ISP)."
+  ],
+  "safety_notes": [
+    "Ensure you have the correct Wi-Fi password before attempting to reconnect or reset network settings.",
+    "Resetting network settings will erase all saved Wi-Fi passwords and Bluetooth pairings; have them ready for re-entry.",
+    "When restarting the router, ensure it's plugged back into the correct power source."
+  ],
+  "sources": [
+    "RAG-source (Fix Wi-Fi problems - Check that Wi-Fi is turned on & you're connected)",
+    "RAG-source (Forget and Reconnect to Wifi)",
+    "RAG-source (Reset Network Settings)",
+    "RAG-source (Restart your router)",
+    "RAG-source (Airplane Mode)"
+  ],
+  "assumptions": [
+    "The user is experiencing Wi-Fi connectivity issues on their mobile phone, not their Windows laptop. The troubleshooting steps provided are for a mobile phone (iOS or Android).",
+    "The user has access to their phone's settings and can perform the suggested actions.",
+    "The user has access to their Wi-Fi router/modem if troubleshooting a home network."
+  ],
+  "confidence": 0.95
+}

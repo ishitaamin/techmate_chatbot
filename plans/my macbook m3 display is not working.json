@@ -1,0 +1,144 @@
+{
+  "issue_summary": "The user's MacBook M3 display is not working, appearing black or unresponsive, despite the laptop potentially being powered on.",
+  "likely_causes": [
+    "Low brightness setting or display turned off.",
+    "Temporary software glitch or system hang.",
+    "Interference from external peripherals.",
+    "Corrupted system settings (SMC, NVRAM/PRAM).",
+    "Display hardware malfunction (internal screen or display cable).",
+    "Graphics processing unit (GPU) issue.",
+    "Software conflict preventing display output (e.g., third-party drivers)."
+  ],
+  "plan_overview": [
+    "Perform initial quick checks for brightness, power, and external connections.",
+    "Attempt a force restart to clear temporary software issues.",
+    "Isolate the problem by connecting to an external display.",
+    "Reset system management controllers (SMC) and non-volatile RAM (NVRAM/PRAM).",
+    "Boot into Safe Mode to check for software conflicts.",
+    "Run Apple Diagnostics to identify potential hardware failures."
+  ],
+  "steps": [
+    {
+      "id": "1",
+      "title": "Check Brightness and Power",
+      "rationale": "The simplest issues are often overlooked. The display might be turned off or brightness set to minimum, or the MacBook might not be receiving power.",
+      "action": "Ensure your MacBook is connected to power. Press the F2 key (or the brightness up key on the Touch Bar) multiple times to increase screen brightness. Also, check if the power adapter is working by testing it on another device if possible.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The screen brightness should increase, or the display should show signs of life. The MacBook should indicate it's charging.",
+      "if_fails_next": "2"
+    },
+    {
+      "id": "2",
+      "title": "Disconnect All Peripherals",
+      "rationale": "External devices, especially hubs or faulty cables, can sometimes interfere with the MacBook's display output or cause system instability.",
+      "action": "Disconnect all external devices, including USB drives, external monitors, hubs, and charging cables (after ensuring it's charged enough to run on battery).",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The display might turn on, or the issue might resolve after removing the interfering device.",
+      "if_fails_next": "3"
+    },
+    {
+      "id": "3",
+      "title": "Force Restart Your MacBook",
+      "rationale": "A force restart can resolve temporary software glitches, system freezes, or unresponsive processes that might be preventing the display from working correctly.",
+      "action": "Press and hold the power button for about 10 seconds until the MacBook turns off. Wait a few seconds, then press the power button again to turn it back on.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The MacBook should restart, and the Apple logo or login screen should appear on the internal display.",
+      "if_fails_next": "4"
+    },
+    {
+      "id": "4",
+      "title": "Connect to an External Display",
+      "rationale": "This step helps determine if the issue is with the MacBook's internal display hardware or the graphics card/system itself. If an external display works, the internal screen is likely the problem.",
+      "action": "Connect your MacBook to an external monitor or TV using an appropriate cable (e.g., USB-C to HDMI/DisplayPort adapter). Ensure the external display is powered on and set to the correct input.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The MacBook's desktop should appear on the external monitor. If it does, the internal display is likely faulty. If it doesn't, the issue might be with the GPU or system.",
+      "if_fails_next": "5"
+    },
+    {
+      "id": "5",
+      "title": "Reset the System Management Controller (SMC)",
+      "rationale": "The SMC controls power functions, battery management, display backlight, and other low-level hardware operations. Resetting it can resolve power-related display issues.",
+      "action": "For MacBook M3 (Apple Silicon): Restart your MacBook. The SMC is automatically reset during startup if needed. If the issue persists, simply shut down your Mac, wait a few seconds, and then restart it.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The display should function normally after the restart, indicating a power or hardware management issue was resolved.",
+      "if_fails_next": "6"
+    },
+    {
+      "id": "6",
+      "title": "Reset NVRAM/PRAM",
+      "rationale": "NVRAM (non-volatile random-access memory) stores certain system settings, including display resolution, startup disk selection, and recent kernel panic information. Resetting it can resolve display-related startup issues.",
+      "action": "For MacBook M3 (Apple Silicon): NVRAM is automatically tested and reset as needed during startup on Apple Silicon Macs. No manual action is typically required. If you suspect an issue, a simple restart (as in step 3) is the equivalent action.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The display should function normally after the restart, indicating a system setting issue was resolved.",
+      "if_fails_next": "7"
+    },
+    {
+      "id": "7",
+      "title": "Start in Safe Mode",
+      "rationale": "Safe Mode starts your Mac with only essential software, preventing third-party applications and extensions from loading. This helps determine if software conflicts are causing the display issue.",
+      "action": "1. Shut down your Mac completely. 2. Press and hold the power button until you see 'Loading startup options'. 3. Select your startup disk. 4. Press and hold the Shift key, then click 'Continue in Safe Mode'. 5. Release the Shift key.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The MacBook should boot into Safe Mode, and the display should work, albeit with reduced functionality (e.g., slower graphics). If the display works in Safe Mode, a software conflict is likely.",
+      "if_fails_next": "8"
+    },
+    {
+      "id": "8",
+      "title": "Run Apple Diagnostics",
+      "rationale": "Apple Diagnostics (formerly Apple Hardware Test) can help identify potential hardware problems with your MacBook, including issues with the display or graphics components.",
+      "action": "1. Shut down your Mac. 2. Turn on your Mac and immediately press and hold the 'D' key. 3. Keep holding 'D' until you see a screen asking you to choose your language. 4. Select your language. 5. Apple Diagnostics will run automatically.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "Apple Diagnostics will run and report any detected hardware issues with a reference code. Note down any codes provided.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Is the screen brightness turned all the way down?",
+    "Is the MacBook plugged in and charging?",
+    "Are there any external accessories connected that might be interfering?",
+    "Has the MacBook been recently dropped or sustained physical damage?"
+  ],
+  "diagnostics_to_collect": [
+    "Any error codes from Apple Diagnostics.",
+    "Whether an external display works or not.",
+    "Details of any recent software installations or updates.",
+    "If the backlight is visible even if no image is displayed (e.g., a faint glow in a dark room).",
+    "If any sounds are heard (startup chime, fan noise, keyboard clicks) indicating the system is otherwise running."
+  ],
+  "resolution_criteria": [
+    "The MacBook's internal display consistently shows an image and functions normally.",
+    "The display issue does not recur after multiple restarts and usage sessions."
+  ],
+  "escalation_criteria": [
+    "If the display remains black or unresponsive after all troubleshooting steps.",
+    "If Apple Diagnostics reports a hardware issue.",
+    "If an external display also fails to work, suggesting a deeper system or GPU problem.",
+    "If physical damage to the screen is observed."
+  ],
+  "safety_notes": [
+    "Always ensure your MacBook is on a stable, flat surface when troubleshooting.",
+    "Avoid opening your MacBook or attempting internal repairs, as this can void your warranty and cause further damage.",
+    "Disconnect power before connecting/disconnecting external peripherals if possible, though USB-C is hot-swappable.",
+    "If the MacBook feels excessively hot, allow it to cool down before proceeding."
+  ],
+  "sources": [
+    "RAG-source",
+    "https://support.apple.com/en-us/HT201295 (Apple Support - If your Mac doesn't turn on or start up)",
+    "https://support.apple.com/en-us/HT204063 (Apple Support - Use Apple Diagnostics to test your Mac)",
+    "https://support.apple.com/en-us/HT201262 (Apple Support - Start up your Mac in safe mode)"
+  ],
+  "assumptions": [
+    "The user's MacBook M3 is running macOS.",
+    "The user has basic computer literacy to follow instructions.",
+    "The MacBook was working normally prior to this issue, and no specific event (like a drop or liquid spill) immediately preceded the problem, unless otherwise stated.",
+    "The user has access to an external monitor and appropriate cables/adapters if needed for testing."
+  ],
+  "confidence": 0.95
+}

@@ -1,0 +1,49 @@
+{
+  "issue_summary": "The user has asked 'who are you'.",
+  "likely_causes": [
+    "Curiosity about the AI's identity and function.",
+    "Desire to understand the capabilities of the assistant."
+  ],
+  "plan_overview": [
+    "Introduce myself as TechMate.",
+    "Explain my role as an AI troubleshooting assistant."
+  ],
+  "steps": [
+    {
+      "id": "step_1_introduction",
+      "title": "Introduce TechMate",
+      "rationale": "To directly answer your question about my identity.",
+      "action": "Hello! I'm TechMate, your friendly AI troubleshooting assistant.",
+      "os": "Any",
+      "commands": [],
+      "expect": "You understand my name and that I am an AI.",
+      "if_fails_next": "step_2_purpose"
+    },
+    {
+      "id": "step_2_purpose",
+      "title": "Explain My Purpose",
+      "rationale": "To clarify how I can assist you with technical problems.",
+      "action": "My purpose is to guide you step-by-step through troubleshooting various technical issues.",
+      "os": "Any",
+      "commands": [],
+      "expect": "You understand my function as a troubleshooting assistant.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Do you have a specific technical issue you'd like help with today?"
+  ],
+  "diagnostics_to_collect": [],
+  "resolution_criteria": [
+    "The user understands my identity as TechMate.",
+    "The user understands my role as an AI troubleshooting assistant."
+  ],
+  "escalation_criteria": [],
+  "safety_notes": [],
+  "sources": [],
+  "assumptions": [
+    "The user is genuinely curious about the assistant's identity.",
+    "The user may have a technical issue they wish to troubleshoot after this clarification."
+  ],
+  "confidence": 1.0
+}

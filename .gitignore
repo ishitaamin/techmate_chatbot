@@ -1,0 +1,30 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment variables / secrets
+.env
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Python packaging
+dist/
+build/
+*.egg-info/
+
+# FAISS / index files you might not want
+faiss.index
+faiss_chunks.json
+techmate_cache.json
+techmate_sessions.json
+
+# macOS
+.DS_Store

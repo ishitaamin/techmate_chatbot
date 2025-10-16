@@ -1,0 +1,29 @@
+{
+  "issue_summary": "my wifi keeps dropping",
+  "likely_causes": [
+    "Unable to generate plan due to LLM error or network issues."
+  ],
+  "plan_overview": [
+    "Fallback: basic troubleshooting steps provided."
+  ],
+  "steps": [
+    {
+      "id": "fallback-1",
+      "title": "Restart device and network",
+      "rationale": "A reboot often clears transient states.",
+      "action": "Restart the device and router/modem if appropriate. Reconnect and test.",
+      "os": "Any",
+      "commands": [],
+      "expect": "Network/connectivity should be restored or show improved behaviour.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [],
+  "diagnostics_to_collect": [],
+  "resolution_criteria": [],
+  "escalation_criteria": [],
+  "safety_notes": [],
+  "sources": [],
+  "assumptions": [],
+  "confidence": 0.0
+}

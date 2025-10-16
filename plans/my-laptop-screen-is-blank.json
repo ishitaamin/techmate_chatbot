@@ -1,0 +1,111 @@
+{
+  "issue_summary": "Laptop screen is blank.",
+  "likely_causes": [
+    "Temporary software glitch or hang",
+    "Display driver issues",
+    "Hardware connection problems (e.g., internal display cable)",
+    "Operating system corruption (e.g., after an update)",
+    "External peripheral interference",
+    "Power supply issues"
+  ],
+  "plan_overview": [
+    "Perform a hard reset to clear temporary states.",
+    "Connect an external monitor to determine if the issue is with the laptop's display or the graphics output.",
+    "Attempt to cycle display output modes using keyboard shortcuts.",
+    "Access the Windows Recovery Environment (WinRE) to troubleshoot further.",
+    "Utilize WinRE options like Startup Repair or System Restore."
+  ],
+  "steps": [
+    {
+      "id": "step_1_hard_reset",
+      "title": "Perform a Hard Reset",
+      "rationale": "A hard reset can resolve many temporary hardware and software glitches by fully discharging residual power and resetting components.",
+      "action": "Disconnect your laptop from the power adapter and remove all connected peripherals (USB devices, external monitors, etc.). If your laptop has a removable battery, remove it. Then, press and hold the power button for 15-20 seconds. Reconnect the power adapter (and battery if removable), then try to power on the laptop.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The laptop screen should turn on and display the manufacturer logo or Windows loading screen.",
+      "if_fails_next": "step_2_external_monitor"
+    },
+    {
+      "id": "step_2_external_monitor",
+      "title": "Connect to an External Monitor",
+      "rationale": "Connecting to an external monitor helps determine if the problem is with your laptop's internal display panel or with the graphics card/operating system output.",
+      "action": "If you have an external monitor available, connect your laptop to it using an HDMI, DisplayPort, or VGA cable. Power on the external monitor and then power on your laptop. Observe if anything appears on the external screen.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The external monitor should display your laptop's output, indicating the internal screen is the issue, or remain blank, indicating a deeper system/graphics card problem.",
+      "if_fails_next": "step_3_display_shortcuts"
+    },
+    {
+      "id": "step_3_display_shortcuts",
+      "title": "Try Display Output Shortcuts",
+      "rationale": "Sometimes the display output mode gets inadvertently changed, causing the screen to appear blank. Keyboard shortcuts can cycle through display options.",
+      "action": "With your laptop powered on, press the 'Windows key + P' multiple times, pausing briefly after each press. This cycles through display modes (PC screen only, Duplicate, Extend, Second screen only). If you have an external monitor connected, observe if it changes. If not, try to listen for any system sounds or activity.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The screen (internal or external) should display an image, or you might hear a system sound indicating a change in display mode.",
+      "if_fails_next": "step_4_access_winre"
+    },
+    {
+      "id": "step_4_access_winre",
+      "title": "Attempt to Access Windows Recovery Environment (WinRE)",
+      "rationale": "If the screen remains blank, we need to access advanced troubleshooting options. Forcing Windows to fail startup multiple times can trigger the Recovery Environment.",
+      "action": "Power on your laptop. As soon as you see the manufacturer logo or any sign of Windows attempting to load, press and hold the power button until the laptop shuts down (about 5-10 seconds). Repeat this process two more times. On the third attempt, let the laptop try to boot normally. It should then enter the Windows Recovery Environment.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The laptop should eventually display the 'Automatic Repair' screen or the 'Choose an option' screen for the Windows Recovery Environment.",
+      "if_fails_next": null
+    },
+    {
+      "id": "step_5_winre_troubleshooting",
+      "title": "Troubleshoot in Windows Recovery Environment",
+      "rationale": "WinRE provides tools to diagnose and fix startup issues, including corrupted system files or problematic updates.",
+      "action": "Once in the 'Choose an option' screen, navigate to 'Troubleshoot' -> 'Advanced options'.\n\n1.  **Try Startup Repair:** Select 'Startup Repair' and let Windows attempt to fix boot issues.\n2.  **Try System Restore:** If Startup Repair fails, go back to 'Advanced options' and select 'System Restore'. Choose a restore point from before the issue started.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "Startup Repair should complete and ideally fix the issue, allowing Windows to boot normally. If using System Restore, Windows should revert to a previous working state.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Did you recently install any new software or drivers?",
+    "Was there a recent Windows update before the screen went blank?",
+    "Did the laptop experience a power outage or sudden shutdown?",
+    "When you power on the laptop, do you see the manufacturer logo (e.g., Dell, HP, Lenovo) appear briefly before the screen goes blank?",
+    "If you press 'Ctrl + Alt + Del', does anything appear on the screen (e.g., a security screen or Task Manager)?",
+    "Is the laptop making any sounds (fan, hard drive activity) even with a blank screen?"
+  ],
+  "diagnostics_to_collect": [
+    "Exact laptop model and manufacturer.",
+    "Any error messages displayed (if any, even briefly).",
+    "Status of indicator lights (power, battery, hard drive activity).",
+    "Sounds coming from the laptop (fans, beeps, hard drive).",
+    "Whether an external monitor displays anything."
+  ],
+  "resolution_criteria": [
+    "The laptop screen displays the operating system normally.",
+    "The user can log in and use the laptop without display issues."
+  ],
+  "escalation_criteria": [
+    "None of the troubleshooting steps resolve the blank screen issue.",
+    "The laptop emits a series of beeps (beep codes) upon startup, indicating a hardware failure.",
+    "The laptop does not power on at all (no lights, no fan activity).",
+    "Physical damage to the screen is observed."
+  ],
+  "safety_notes": [
+    "Always ensure the laptop is powered off and unplugged before performing any physical manipulation or opening the device.",
+    "Handle electronic components with care to avoid static discharge.",
+    "If you are uncomfortable with any step, seek professional assistance."
+  ],
+  "sources": [
+    "RAG-source",
+    "https://support.microsoft.com/en-us/windows/troubleshoot-black-or-blank-screen-errors-in-windows-934a787c-0a2a-4700-9113-3a71b12b591b"
+  ],
+  "assumptions": [
+    "The laptop was working normally prior to the issue.",
+    "The user has basic computer literacy to follow instructions.",
+    "The user has access to an external monitor (optional for step 2).",
+    "The laptop is not physically damaged (e.g., dropped, liquid spill)."
+  ],
+  "confidence": 0.9
+}

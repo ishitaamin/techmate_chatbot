@@ -1,0 +1,35 @@
+{
+  "issue_summary": "Understanding what Airplane Mode is and its function.",
+  "likely_causes": [
+    "Lack of familiarity with device features"
+  ],
+  "plan_overview": [
+    "This plan will explain what Airplane Mode is, what it does, and why it's used."
+  ],
+  "steps": [
+    {
+      "id": "EXPLAIN_AIRPLANE_MODE",
+      "title": "What is Airplane Mode?",
+      "rationale": "To provide a clear understanding of Airplane Mode's purpose and functionality.",
+      "action": "Airplane Mode is a setting that turns off all wireless connections on your device, including cellular, Wi-Fi, and usually Bluetooth. It's primarily used during flights to comply with aviation regulations and prevent potential interference with aircraft systems.",
+      "os": "Any",
+      "commands": [],
+      "expect": "User understands the definition and purpose of Airplane Mode.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [],
+  "diagnostics_to_collect": [],
+  "resolution_criteria": [
+    "The user understands what Airplane Mode is."
+  ],
+  "escalation_criteria": [],
+  "safety_notes": [],
+  "sources": [
+    "RAG-source"
+  ],
+  "assumptions": [
+    "The user is asking for a definition and purpose of Airplane Mode."
+  ],
+  "confidence": 1.0
+}

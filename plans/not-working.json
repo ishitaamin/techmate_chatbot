@@ -1,0 +1,134 @@
+{
+  "issue_summary": "A component or the system on a Windows laptop is reported as 'not working'. The specific component or nature of the malfunction is currently undefined.",
+  "likely_causes": [
+    "Temporary software glitches or conflicts",
+    "Unresponsive applications or processes consuming system resources",
+    "Outdated or corrupted Windows operating system files",
+    "Corrupted system files or Windows image",
+    "Outdated or corrupted device drivers for specific hardware components",
+    "Recent software installations or system changes causing instability",
+    "Underlying hardware failure (less likely for general 'not working' without specific symptoms)"
+  ],
+  "plan_overview": [
+    "Start with basic troubleshooting steps like restarting the laptop to resolve temporary glitches.",
+    "Check for and terminate any unresponsive applications or processes.",
+    "Ensure the operating system is up-to-date with the latest Windows updates.",
+    "Verify and repair system file integrity using SFC and DISM tools.",
+    "Update or reinstall device drivers that might be causing specific components to fail.",
+    "If the issue is recent, attempt a System Restore to revert to a previous working state."
+  ],
+  "steps": [
+    {
+      "id": "step_1_restart",
+      "title": "Restart Your Laptop",
+      "rationale": "A simple restart can often resolve temporary glitches and clear out minor software conflicts that might be causing components or the system to be unresponsive.",
+      "action": "Save any open work, then click the **Start** button, select the **Power** icon, and choose **Restart**.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The laptop should restart and boot back into Windows. Check if the 'not working' issue is resolved.",
+      "if_fails_next": "step_2_task_manager"
+    },
+    {
+      "id": "step_2_task_manager",
+      "title": "Check Task Manager for Unresponsive Processes",
+      "rationale": "If a specific application or process is frozen or consuming excessive resources, it can make the entire system or other components appear unresponsive. Ending such a process can restore functionality.",
+      "action": "Press **Ctrl + Shift + Esc** to open Task Manager. Look under the 'Processes' tab for any applications or background processes that are marked 'Not Responding' or are consuming a high percentage of CPU or Memory. Select the problematic process and click **End task**.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The unresponsive application should close, and the system's responsiveness might improve. Check if the 'not working' issue is resolved.",
+      "if_fails_next": "step_3_windows_updates"
+    },
+    {
+      "id": "step_3_windows_updates",
+      "title": "Check for and Install Windows Updates",
+      "rationale": "Outdated operating system files can lead to various issues, including system instability or component malfunctions. Installing the latest updates can provide bug fixes and improved compatibility.",
+      "action": "Go to **Start > Settings > Windows Update**. Click **Check for updates** and install any available updates. Restart your laptop if prompted.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "Windows should update to the latest version, potentially resolving underlying software conflicts. Check if the 'not working' issue is resolved after restarting.",
+      "if_fails_next": "step_4_sfc_scan"
+    },
+    {
+      "id": "step_4_sfc_scan",
+      "title": "Run System File Checker (SFC) Scan",
+      "rationale": "The System File Checker tool scans for and restores corrupted Windows system files. Corruption in these files can cause various system malfunctions.",
+      "action": "Open **Command Prompt** as an administrator (search for 'cmd', right-click, and select 'Run as administrator'). Type `sfc /scannow` and press Enter. Let the scan complete.",
+      "os": "Windows",
+      "commands": [
+        "sfc /scannow"
+      ],
+      "expect": "The SFC scan should complete and report if any corrupted files were found and repaired. Restart your laptop and check if the issue is resolved.",
+      "if_fails_next": "step_5_dism_restore_health"
+    },
+    {
+      "id": "step_5_dism_restore_health",
+      "title": "Run DISM Restore Health Command",
+      "rationale": "Deployment Image Servicing and Management (DISM) tool can repair the Windows image itself, which SFC relies on. This is a deeper repair for system integrity issues.",
+      "action": "Open **Command Prompt** as an administrator. Type `DISM /Online /Cleanup-Image /RestoreHealth` and press Enter. Allow the process to complete, which may take some time.",
+      "os": "Windows",
+      "commands": [
+        "DISM /Online /Cleanup-Image /RestoreHealth"
+      ],
+      "expect": "DISM should report successful completion of the repair operation. After it finishes, run the `sfc /scannow` command again (Step 4) and then restart your laptop. Check if the issue is resolved.",
+      "if_fails_next": "step_6_update_drivers"
+    },
+    {
+      "id": "step_6_update_drivers",
+      "title": "Update or Reinstall Device Drivers",
+      "rationale": "Outdated or corrupted device drivers are a common cause for hardware components (like keyboard, mouse, display, Wi-Fi) to stop working correctly.",
+      "action": "Open **Device Manager** (search for it in the Start menu). Expand categories like 'Display adapters', 'Keyboards', 'Mice and other pointing devices', etc. Right-click on a device, select 'Update driver', and choose 'Search automatically for drivers'. If that doesn't work, try 'Uninstall device' and then restart your laptop to allow Windows to reinstall the driver.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "Drivers should be updated or reinstalled. The affected hardware component should start working correctly. Restart your laptop if prompted.",
+      "if_fails_next": "step_7_system_restore"
+    },
+    {
+      "id": "step_7_system_restore",
+      "title": "Perform a System Restore",
+      "rationale": "If the issue started recently after a change (e.g., new software installation, update), System Restore can revert your system files, installed applications, and registry to an earlier point in time when the system was working correctly, without affecting your personal files.",
+      "action": "Search for 'Create a restore point' in the Start menu and open it. Click the **System Restore...** button. Follow the wizard to choose a restore point from before the issue started and proceed with the restore. Your laptop will restart during this process.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The system should revert to a previous state. After the restore completes and the laptop restarts, check if the 'not working' issue is resolved.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Ensure the laptop is powered on and charged.",
+    "If it's a peripheral, check its physical connection (USB, HDMI, etc.).",
+    "Try a simple reboot (covered in Step 1)."
+  ],
+  "diagnostics_to_collect": [
+    "When did the 'not working' issue start?",
+    "Were there any recent software installations, updates, or system changes?",
+    "Are there any specific error messages displayed?",
+    "Does the issue affect the entire system or a specific application/component?",
+    "What exactly is 'not working' (e.g., display, keyboard, Wi-Fi, a specific program)?"
+  ],
+  "resolution_criteria": [
+    "The laptop or the specific component/application that was 'not working' now functions as expected.",
+    "The user confirms the issue is resolved and they can use their device normally."
+  ],
+  "escalation_criteria": [
+    "The issue persists after all troubleshooting steps have been completed.",
+    "The user reports specific hardware failure symptoms (e.g., strange noises, burning smell, physical damage).",
+    "The user is uncomfortable performing any of the suggested steps or requires remote assistance.",
+    "The issue prevents the laptop from booting into Windows or performing basic functions."
+  ],
+  "safety_notes": [
+    "Always save your work before restarting your laptop or performing system changes.",
+    "Ensure your laptop is connected to a power source during updates or system scans to prevent interruption.",
+    "Be cautious when uninstalling drivers; only uninstall if you are prepared to reinstall or allow Windows to do so automatically upon restart."
+  ],
+  "sources": [
+    "Internal knowledge base for Windows troubleshooting",
+    "Microsoft Support documentation for Windows Update, SFC, DISM, and Device Manager",
+    "General IT best practices for diagnosing system unresponsiveness"
+  ],
+  "assumptions": [
+    "The user's laptop can at least boot into Windows, allowing access to system settings and tools.",
+    "The user has basic computer literacy to follow step-by-step instructions.",
+    "The issue is primarily software-related or a minor hardware glitch that can be resolved through software means, rather than a major hardware failure."
+  ],
+  "confidence": 0.7
+}

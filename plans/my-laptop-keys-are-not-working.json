@@ -1,0 +1,177 @@
+{
+  "issue_summary": "The user's Windows laptop keyboard keys are not working, potentially affecting some or all keys.",
+  "likely_causes": [
+    "Software glitches or temporary operating system errors.",
+    "Accumulation of dirt, dust, or debris under the keys.",
+    "Outdated, corrupted, or incorrect keyboard drivers.",
+    "Accessibility features like Filter Keys or Sticky Keys being enabled.",
+    "Recent Windows updates causing compatibility issues.",
+    "Hardware malfunction of the keyboard itself.",
+    "Loose connection of the keyboard to the motherboard.",
+    "Issues with the laptop battery (if positioned under the keyboard and overheating/faulty)."
+  ],
+  "plan_overview": [
+    "Perform basic system checks and reboots.",
+    "Inspect and clean the keyboard for physical obstructions.",
+    "Verify and adjust keyboard settings and accessibility options.",
+    "Update or reinstall keyboard drivers.",
+    "Check for and install Windows updates.",
+    "Test with an external keyboard to isolate the problem.",
+    "Consider advanced troubleshooting steps like system restore.",
+    "Escalate to professional repair if hardware failure is suspected."
+  ],
+  "steps": [
+    {
+      "id": "1",
+      "title": "Restart Your Laptop",
+      "rationale": "A simple restart can often resolve temporary software glitches or system errors that might be causing the keyboard to malfunction.",
+      "action": "Save any open work, then perform a full restart of your Windows laptop.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The laptop should restart normally. After logging in, test if the keyboard keys are working.",
+      "if_fails_next": "2"
+    },
+    {
+      "id": "2",
+      "title": "Clean the Keyboard for Debris",
+      "rationale": "Dirt, dust, crumbs, or other debris can get lodged under the keys, preventing them from registering presses. Physical cleaning is a common first step for non-responsive keys.",
+      "action": "Turn off your laptop and unplug it from power. Gently shake the laptop upside down to dislodge any loose debris. For more thorough cleaning, use a can of compressed air to blow air between the keys. If there's evidence of a spill, use a thin, clean cloth or cotton swab with a small amount of rubbing alcohol to clean between the keys. Ensure the laptop is completely dry before turning it back on.",
+      "os": "Any",
+      "commands": [],
+      "expect": "Loose debris should be removed. After cleaning and powering on, test the keyboard.",
+      "if_fails_next": "3"
+    },
+    {
+      "id": "3",
+      "title": "Check Filter Keys and Sticky Keys Settings",
+      "rationale": "Accessibility features like Filter Keys or Sticky Keys can sometimes interfere with normal keyboard operation, making it seem like keys are not working or are delayed.",
+      "action": "Go to Windows Settings > Accessibility > Keyboard. Ensure that 'Filter Keys' and 'Sticky Keys' are both turned 'Off'.",
+      "os": "Windows",
+      "commands": [
+        "Open Settings (Windows Key + I)",
+        "Navigate to 'Accessibility'",
+        "Select 'Keyboard'",
+        "Toggle 'Filter Keys' to Off",
+        "Toggle 'Sticky Keys' to Off"
+      ],
+      "expect": "Filter Keys and Sticky Keys should be disabled. Test the keyboard functionality.",
+      "if_fails_next": "4"
+    },
+    {
+      "id": "4",
+      "title": "Update or Reinstall Keyboard Drivers",
+      "rationale": "Outdated, corrupted, or incorrect keyboard drivers can cause keys to stop working. Updating or reinstalling them can resolve these software-related issues.",
+      "action": "Open Device Manager, locate 'Keyboards', expand it, right-click on your keyboard device (e.g., 'Standard PS/2 Keyboard' or 'HID Keyboard Device'), and select 'Update driver'. If updating doesn't help, right-click again and select 'Uninstall device'. Then, restart your laptop. Windows will usually reinstall the driver automatically upon reboot.",
+      "os": "Windows",
+      "commands": [
+        "Press Windows Key + X, then select 'Device Manager'",
+        "Expand 'Keyboards'",
+        "Right-click on your keyboard device -> 'Update driver'",
+        "If issue persists, Right-click on your keyboard device -> 'Uninstall device'",
+        "Restart your computer"
+      ],
+      "expect": "The keyboard driver should be updated or reinstalled. After rebooting, test the keyboard.",
+      "if_fails_next": "5"
+    },
+    {
+      "id": "5",
+      "title": "Run Windows Update",
+      "rationale": "Sometimes, keyboard issues can be resolved by installing the latest Windows updates, which may include driver updates or bug fixes for hardware compatibility.",
+      "action": "Go to Windows Settings > Windows Update and click 'Check for updates'. Install any available updates and restart your laptop if prompted.",
+      "os": "Windows",
+      "commands": [
+        "Open Settings (Windows Key + I)",
+        "Navigate to 'Windows Update'",
+        "Click 'Check for updates'",
+        "Install any available updates and restart"
+      ],
+      "expect": "All pending Windows updates should be installed. After rebooting, test the keyboard.",
+      "if_fails_next": "6"
+    },
+    {
+      "id": "6",
+      "title": "Test with an External Keyboard",
+      "rationale": "This step helps determine if the issue is with the laptop's built-in keyboard hardware or with the operating system/software. If an external keyboard works, the problem is likely hardware-related with the internal keyboard.",
+      "action": "Connect a USB external keyboard to your laptop and test if its keys function correctly.",
+      "os": "Any",
+      "commands": [],
+      "expect": "If the external keyboard works, it indicates a hardware issue with the laptop's internal keyboard. If the external keyboard also doesn't work, the problem is likely software or OS-related.",
+      "if_fails_next": "7"
+    },
+    {
+      "id": "7",
+      "title": "Perform a System Restore (if recent issue)",
+      "rationale": "If the keyboard stopped working recently after a new software installation, driver update, or system change, a System Restore can revert your system to a previous working state without affecting your personal files.",
+      "action": "Search for 'Create a restore point' in the Windows search bar and open it. Click 'System Restore...' and follow the prompts to choose a restore point from before the issue started. Confirm and proceed with the restore.",
+      "os": "Windows",
+      "commands": [
+        "Search for 'Create a restore point' in Windows search bar",
+        "Open 'System Properties' -> 'System Protection' tab",
+        "Click 'System Restore...'",
+        "Follow the wizard to select a restore point and complete the process"
+      ],
+      "expect": "The system should revert to an earlier state. After the restore and reboot, test the keyboard.",
+      "if_fails_next": "8"
+    },
+    {
+      "id": "8",
+      "title": "Check Laptop Battery (if removable)",
+      "rationale": "In some cases, a faulty or overheating laptop battery, especially if positioned directly under the keyboard, can cause keyboard issues. This is less common with modern non-removable batteries.",
+      "action": "If your laptop has a removable battery, turn off the laptop, unplug it, and carefully remove the battery. Then, plug the laptop directly into the power adapter and turn it on. Test the keyboard.",
+      "os": "Any",
+      "commands": [],
+      "expect": "If the keyboard works without the battery, the battery might be the cause. If not, the issue lies elsewhere.",
+      "if_fails_next": "9"
+    },
+    {
+      "id": "9",
+      "title": "Seek Professional Repair",
+      "rationale": "If all software and basic hardware troubleshooting steps have failed, the issue is likely a more complex hardware problem, such as a damaged keyboard ribbon cable, a faulty keyboard unit, or a motherboard issue, which requires professional diagnosis and repair.",
+      "action": "Contact a qualified technician or the laptop manufacturer's support for further assistance. Provide them with the troubleshooting steps you've already performed.",
+      "os": "Any",
+      "commands": [],
+      "expect": "A professional will diagnose and repair the underlying hardware issue.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Restart the laptop.",
+    "Check if any specific keys are stuck physically.",
+    "Try connecting an external USB keyboard to see if it works."
+  ],
+  "diagnostics_to_collect": [
+    "Which specific keys are not working (all, some, or a block of keys)?",
+    "Did the issue start after a specific event (e.g., spill, drop, software installation, update)?",
+    "Does the keyboard work in the BIOS/UEFI settings (requires restarting and pressing a specific key like F2, Del, F10, etc., during boot-up)?",
+    "Are there any error messages related to the keyboard in Device Manager?"
+  ],
+  "resolution_criteria": [
+    "All keys on the laptop keyboard function correctly and reliably.",
+    "The keyboard responds as expected without delays or missed inputs."
+  ],
+  "escalation_criteria": [
+    "If none of the troubleshooting steps resolve the issue.",
+    "If an external keyboard also fails to work, indicating a deeper OS or motherboard problem.",
+    "If physical damage to the keyboard or internal components is suspected.",
+    "If the user is uncomfortable performing any of the suggested hardware-related steps."
+  ],
+  "safety_notes": [
+    "Always turn off and unplug your laptop before performing any physical cleaning or attempting to remove components like the battery.",
+    "Use compressed air in short bursts and hold the can upright to prevent propellant from spraying onto components.",
+    "If using rubbing alcohol for cleaning, use it sparingly on a cloth/swab and ensure the laptop is completely dry before powering on.",
+    "Do not force keys or attempt to pry them off unless you are experienced, as this can cause further damage.",
+    "For battery removal, only proceed if the battery is designed to be user-removable. Do not attempt to remove internal, non-user-serviceable batteries."
+  ],
+  "sources": [
+    "RAG-source (cleaning, battery, internal connection)",
+    "RAG-source (user experiences with driver updates, hard reset, clean boot, keyboard replacement)",
+    "RAG-source (general troubleshooting tips)"
+  ],
+  "assumptions": [
+    "The user is using a Windows laptop.",
+    "The issue is with the built-in laptop keyboard, not an external one (unless specified otherwise).",
+    "The user has basic computer literacy to navigate Windows settings and Device Manager.",
+    "The laptop has not sustained severe physical damage or liquid spills that would immediately indicate hardware failure (though minor debris is considered)."
+  ],
+  "confidence": 0.95
+}

@@ -1,0 +1,126 @@
+{
+  "issue_summary": "A component or function on the user's macOS laptop is reported as 'not working'. The specific item and symptoms are currently unknown.",
+  "likely_causes": [
+    "Undetermined software glitch",
+    "Incorrect configuration or settings",
+    "Outdated software or operating system",
+    "Temporary system error",
+    "Application-specific issue",
+    "Minor hardware malfunction"
+  ],
+  "plan_overview": [
+    "Identify the specific item that is not working.",
+    "Describe the exact symptoms of the issue.",
+    "Check for any recent changes to the system.",
+    "Perform a system restart.",
+    "Check for and install macOS updates.",
+    "Test in macOS Safe Mode to isolate software conflicts."
+  ],
+  "steps": [
+    {
+      "id": "step_1_identify_item",
+      "title": "Identify the Specific Item Not Working",
+      "rationale": "The initial report is very general. Pinpointing the exact application, hardware, or feature that is not working is crucial for effective troubleshooting.",
+      "action": "Please tell me what specific application, feature, or part of your macOS laptop is not working. For example, is it the internet, a specific app like Safari, the keyboard, or something else?",
+      "os": "Any",
+      "commands": [],
+      "expect": "The user will specify the item not working (e.g., 'internet', 'Safari', 'keyboard').",
+      "if_fails_next": null
+    },
+    {
+      "id": "step_2_describe_symptoms",
+      "title": "Describe the Symptoms",
+      "rationale": "Understanding the exact symptoms helps to narrow down the potential causes. 'Not working' can mean many things.",
+      "action": "Once you've identified what's not working, please describe exactly what happens when you try to use it. Are there any error messages? Does it freeze, crash, or simply not respond?",
+      "os": "Any",
+      "commands": [],
+      "expect": "The user will describe the symptoms in detail (e.g., 'Safari crashes on launch', 'no Wi-Fi networks appear', 'keyboard keys don't respond').",
+      "if_fails_next": null
+    },
+    {
+      "id": "step_3_recent_changes",
+      "title": "Check for Recent Changes",
+      "rationale": "Recent changes (software installations, updates, new hardware, setting modifications) are often direct causes of new issues.",
+      "action": "Have you installed any new software, updated macOS, changed any settings, or connected any new hardware recently before this issue started?",
+      "os": "Any",
+      "commands": [],
+      "expect": "The user will indicate if any recent changes were made.",
+      "if_fails_next": null
+    },
+    {
+      "id": "step_4_restart_laptop",
+      "title": "Restart Your Laptop",
+      "rationale": "A simple restart can often resolve temporary glitches by clearing system memory and resetting processes.",
+      "action": "Please restart your macOS laptop. Go to the Apple menu (\uf8ff) in the top-left corner of your screen and select 'Restart...'. Confirm the restart when prompted.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The laptop will restart successfully, and the user will report if the issue persists after reboot.",
+      "if_fails_next": "step_5_check_updates"
+    },
+    {
+      "id": "step_5_check_updates",
+      "title": "Check for macOS Updates",
+      "rationale": "Outdated software can lead to bugs and compatibility issues. Keeping macOS up to date ensures you have the latest fixes and improvements.",
+      "action": "After restarting, please check for any available macOS updates. Go to System Settings (or System Preferences on older macOS versions) > General > Software Update. If updates are available, install them and restart your laptop again.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The user will check for and install any pending macOS updates, then report if the issue is resolved.",
+      "if_fails_next": "step_6_safe_mode"
+    },
+    {
+      "id": "step_6_safe_mode",
+      "title": "Start in macOS Safe Mode",
+      "rationale": "Safe Mode starts your Mac with minimal system extensions and performs basic checks, which can help identify if the issue is caused by third-party software or startup items.",
+      "action": "To start your Mac in Safe Mode (for Apple silicon Macs): Shut down your Mac. Press and hold the power button until you see 'Loading startup options'. Select your startup disk, then press and hold the Shift key while clicking 'Continue in Safe Mode'. Release the Shift key. (For Intel-based Macs): Restart your Mac, then immediately press and hold the Shift key. Release the Shift key when you see the login window. Log in to your Mac. Test if the issue persists in Safe Mode.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "The Mac will boot into Safe Mode, and the user will report if the issue is present or absent in this mode.",
+      "if_fails_next": "step_7_new_user_account"
+    },
+    {
+      "id": "step_7_new_user_account",
+      "title": "Test in a New User Account",
+      "rationale": "If the issue doesn't occur in Safe Mode, or if it's specific to user settings, testing in a new user account can determine if the problem is related to your user profile.",
+      "action": "Create a new standard user account on your Mac. Go to System Settings (or System Preferences) > Users & Groups, click 'Add Account...' (you may need to unlock with your password), and create a new Standard user. Log out of your current account and log into the new account. Test if the issue persists in this new user account.",
+      "os": "macOS",
+      "commands": [],
+      "expect": "A new user account will be created and logged into, and the user will report if the issue occurs in this new environment.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Is the laptop powered on and charged?",
+    "Are all cables securely connected (if applicable to the 'it' that's not working)?",
+    "Has the user tried a simple restart?"
+  ],
+  "diagnostics_to_collect": [
+    "Specific item not working (e.g., application name, hardware component)",
+    "Detailed symptoms and error messages (if any)",
+    "Recent changes made to the system",
+    "Behavior of the issue after a restart",
+    "Behavior of the issue in macOS Safe Mode",
+    "Behavior of the issue in a new user account"
+  ],
+  "resolution_criteria": [
+    "The user confirms the specific item is now working as expected.",
+    "No further symptoms are observed after applying troubleshooting steps."
+  ],
+  "escalation_criteria": [
+    "The issue persists after all troubleshooting steps have been completed.",
+    "The issue is identified as a hardware failure.",
+    "The user is unable to perform the troubleshooting steps due to system unresponsiveness or other critical errors.",
+    "The issue involves data loss or system instability that cannot be resolved by the provided steps."
+  ],
+  "safety_notes": [
+    "Always back up important data before performing major system changes or updates.",
+    "Ensure the laptop is on a stable surface and has adequate ventilation during operation and troubleshooting.",
+    "Only use official Apple-recommended methods for system updates and diagnostics."
+  ],
+  "sources": [],
+  "assumptions": [
+    "The user's laptop is a functional macOS device, capable of booting and interacting with the operating system to some extent.",
+    "The user can follow instructions to navigate macOS settings and perform basic actions like restarting.",
+    "The issue is software-related or a minor hardware glitch, not a catastrophic hardware failure."
+  ],
+  "confidence": 0.8
+}

@@ -1,0 +1,48 @@
+{
+  "issue_summary": "The user has initiated contact with 'heyo'. The specific technical issue is currently undefined, requiring further clarification from the user.",
+  "likely_causes": [
+    "User is simply greeting the AI.",
+    "User is attempting to report an issue but has not provided sufficient detail.",
+    "User is referring to a product or service named 'Heyo' and expects the AI to infer the problem."
+  ],
+  "plan_overview": [
+    "Acknowledge the user's greeting and request more information about the problem they are facing."
+  ],
+  "steps": [
+    {
+      "id": "clarify_issue",
+      "title": "Clarify the Issue",
+      "rationale": "The query 'heyo' is a greeting and does not specify a technical problem. To provide effective assistance, more details about the issue are required.",
+      "action": "Please tell me more about the problem you are experiencing. What exactly is happening, and what are you trying to achieve?",
+      "os": "Any",
+      "commands": [],
+      "expect": "The user will provide a detailed description of their technical issue.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Are you experiencing a specific technical problem, or are you just saying hello?"
+  ],
+  "diagnostics_to_collect": [
+    "Detailed description of the problem.",
+    "Error messages, if any.",
+    "When the issue started.",
+    "Recent changes made to the system."
+  ],
+  "resolution_criteria": [
+    "The user clearly describes a technical issue that can be addressed by TechMate."
+  ],
+  "escalation_criteria": [
+    "User is unable or unwilling to provide further details about an issue after multiple prompts."
+  ],
+  "safety_notes": [],
+  "sources": [
+    "Web snippets indicate 'heyo' can be a casual greeting or refer to a dating app/design agency."
+  ],
+  "assumptions": [
+    "The user is interacting with TechMate for technical assistance.",
+    "The user may be referring to a product or service named 'Heyo'.",
+    "The user may simply be greeting the assistant."
+  ],
+  "confidence": 0.1
+}

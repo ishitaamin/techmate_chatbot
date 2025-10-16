@@ -1,0 +1,149 @@
+{
+  "issue_summary": "WiFi is not working on your Windows laptop.",
+  "likely_causes": [
+    "WiFi adapter disabled or in Airplane Mode",
+    "Temporary software glitches",
+    "Outdated or corrupted WiFi drivers",
+    "Incorrect network settings",
+    "Router or modem malfunction",
+    "Internet Service Provider (ISP) outage"
+  ],
+  "plan_overview": [
+    "Check basic settings like physical switches and Airplane Mode.",
+    "Perform restarts of both your laptop and network equipment.",
+    "Utilize Windows built-in network troubleshooting tools.",
+    "Verify and manage your WiFi adapter's status and drivers.",
+    "Reset network settings to default.",
+    "Isolate the problem by testing with an Ethernet connection.",
+    "Address potential router/modem or ISP issues.",
+    "Consider hardware upgrades if necessary."
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Check Physical WiFi Switch and Airplane Mode",
+      "rationale": "A physical switch or Airplane Mode can disable WiFi, and these are often overlooked simple checks.",
+      "action": "First, check your laptop for a physical WiFi switch (often on the side or front). Ensure it's in the 'On' position. Next, check if Airplane Mode is enabled. You can usually find this in the Action Center (click the notification icon on the taskbar) or in Windows Settings > Network & Internet > Airplane mode.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The physical WiFi switch is 'On' (if present) and Airplane Mode is 'Off'.",
+      "if_fails_next": "step_2"
+    },
+    {
+      "id": "step_2",
+      "title": "Restart Your Laptop and Router",
+      "rationale": "A simple restart can often resolve temporary software glitches or network communication issues.",
+      "action": "Completely shut down your Windows laptop. Then, unplug your WiFi router and modem from their power outlets, wait for about 30 seconds, and plug them back in. Wait a few minutes for them to fully boot up and establish a connection. Finally, turn your laptop back on and check for WiFi.",
+      "os": "Any",
+      "commands": [],
+      "expect": "Both devices restart successfully, and your laptop attempts to connect to WiFi.",
+      "if_fails_next": "step_3"
+    },
+    {
+      "id": "step_3",
+      "title": "Run Windows Network Troubleshooter",
+      "rationale": "Windows has a built-in tool that can automatically detect and fix common network problems.",
+      "action": "Go to Start > Settings > Network & Internet > Status. Scroll down and click on 'Network troubleshooter'. Follow the on-screen prompts and let it complete the diagnosis.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The troubleshooter identifies and potentially resolves a network issue, or provides a diagnostic report.",
+      "if_fails_next": "step_4"
+    },
+    {
+      "id": "step_4",
+      "title": "Check Network Adapter Status",
+      "rationale": "Your WiFi adapter might be disabled, preventing it from connecting to networks.",
+      "action": "Right-click the Start button and select 'Network Connections'. In the 'Network Connections' window, look for your Wi-Fi adapter (it might be labeled 'Wi-Fi' or 'Wireless Network Connection'). If it's grayed out, right-click it and select 'Enable'.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The Wi-Fi adapter is enabled and not grayed out.",
+      "if_fails_next": "step_5"
+    },
+    {
+      "id": "step_5",
+      "title": "Update or Reinstall WiFi Driver",
+      "rationale": "Outdated, corrupted, or incorrect drivers are a frequent cause of WiFi connectivity issues. Reinstalling can often fix this.",
+      "action": "Right-click the Start button and select 'Device Manager'. Expand 'Network adapters'. Right-click on your Wi-Fi adapter (e.g., 'Intel Wireless-AC' or 'Realtek RTL8822BE Wireless LAN 802.11ac PCI-E NIC') and select 'Update driver' > 'Search automatically for drivers'. If that doesn't work, right-click again and select 'Uninstall device'. Confirm the uninstallation, then restart your computer. Windows will attempt to reinstall the driver automatically upon restart.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The WiFi driver is updated or reinstalled, and your laptop attempts to connect to WiFi.",
+      "if_fails_next": "step_6"
+    },
+    {
+      "id": "step_6",
+      "title": "Reset Network Settings",
+      "rationale": "This will remove and reinstall all network adapters and reset network components to their original settings, which can resolve persistent configuration problems.",
+      "action": "Press `Windows + I` to open Settings. Select 'Network & Internet', then 'Status' in the left sidebar. Scroll down and click 'Network reset'. Click 'Reset now' and then 'Yes' to confirm. Your PC will restart.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "Your PC restarts, and after booting up, you can see available WiFi networks and connect.",
+      "if_fails_next": "step_7"
+    },
+    {
+      "id": "step_7",
+      "title": "Test Internet with Ethernet Cable",
+      "rationale": "This step helps determine if the problem is specifically with your laptop's WiFi, or if the issue lies with your router, modem, or Internet Service Provider (ISP).",
+      "action": "Connect your Windows laptop directly to your WiFi router (or modem, if you have a separate one) using an Ethernet cable. Once connected, try to access a website (e.g., google.com). If you can access the internet, the problem is likely with your laptop's WiFi hardware or software. If you still can't access the internet, the issue might be with your router, modem, or ISP.",
+      "os": "Any",
+      "commands": [],
+      "expect": "You can either access the internet via Ethernet (indicating a laptop WiFi issue) or you cannot (indicating a router/modem/ISP issue).",
+      "if_fails_next": "step_8"
+    },
+    {
+      "id": "step_8",
+      "title": "Check Router/Modem and Contact ISP",
+      "rationale": "If the internet isn't working even with an Ethernet connection, the problem is external to your laptop and likely with your networking equipment or internet service.",
+      "action": "Check the indicator lights on your router and modem. Refer to their manuals or your ISP's website to understand what the light patterns mean (e.g., solid green usually means good connection). If lights indicate an issue, or if you're unsure, contact your Internet Service Provider (ISP) for assistance. They can check your service status and troubleshoot your equipment remotely.",
+      "os": "Any",
+      "commands": [],
+      "expect": "Your ISP confirms service is active and helps troubleshoot your router/modem, or you identify an issue with your equipment.",
+      "if_fails_next": "step_9"
+    },
+    {
+      "id": "step_9",
+      "title": "Consider Router Upgrade",
+      "rationale": "If all software and basic hardware troubleshooting fails, and your router is old, an outdated router might be the bottleneck for your WiFi performance or connectivity.",
+      "action": "Research modern dual-band or tri-band routers that feature WiFi 5 (802.11ac) or WiFi 6 (802.11ax) technology. Upgrading your router can significantly improve WiFi reliability and speed.",
+      "os": "Any",
+      "commands": [],
+      "expect": "A new router is installed and provides stable WiFi connectivity.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Is the WiFi light on your laptop on?",
+    "Is Airplane Mode off?",
+    "Are other devices able to connect to the WiFi network?"
+  ],
+  "diagnostics_to_collect": [
+    "Screenshot of Network & Internet status in Windows Settings.",
+    "Output of `ipconfig /all` from Command Prompt.",
+    "Router model and firmware version (if accessible).",
+    "Any specific error messages displayed."
+  ],
+  "resolution_criteria": [
+    "The laptop can successfully connect to the WiFi network.",
+    "The laptop can access the internet via WiFi.",
+    "The WiFi connection is stable and reliable."
+  ],
+  "escalation_criteria": [
+    "All troubleshooting steps have been followed without resolving the issue.",
+    "The problem is confirmed to be with the Internet Service Provider (ISP) or router/modem hardware.",
+    "The user is uncomfortable performing any of the suggested steps."
+  ],
+  "safety_notes": [
+    "Always handle electronic devices with care.",
+    "Only perform actions you are comfortable with.",
+    "When restarting network equipment, ensure power cables are securely reconnected."
+  ],
+  "sources": [
+    "RAG-source"
+  ],
+  "assumptions": [
+    "The user has administrative access to their Windows laptop.",
+    "The user has a WiFi router and an active internet service.",
+    "The user has basic computer literacy.",
+    "The laptop's WiFi hardware was working previously."
+  ],
+  "confidence": 0.9
+}

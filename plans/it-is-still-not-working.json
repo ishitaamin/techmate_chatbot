@@ -1,0 +1,87 @@
+{
+  "issue_summary": "The user reports that something on their Windows laptop is still not working.",
+  "likely_causes": [
+    "Software malfunction",
+    "Hardware failure",
+    "Incorrect system settings",
+    "Outdated or corrupted drivers",
+    "Temporary system glitches"
+  ],
+  "plan_overview": [
+    "Identify the specific component or function that is not working.",
+    "Perform a system restart to clear temporary issues.",
+    "Check for and install any pending Windows updates.",
+    "Examine Device Manager for hardware or driver conflicts."
+  ],
+  "steps": [
+    {
+      "id": "identify_issue",
+      "title": "Identify the Specific Item or Function",
+      "rationale": "To effectively troubleshoot, we need to understand precisely what 'it' refers to and what specific function or device on your Windows laptop is not working.",
+      "action": "Please tell me what 'it' refers to. For example, 'my laptop's Wi-Fi', 'the printer', 'a specific application like Microsoft Word', or 'my mouse'. Also, describe what you were doing when it stopped working.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The user provides specific details about the item or function that is not working and context.",
+      "if_fails_next": "restart_laptop"
+    },
+    {
+      "id": "restart_laptop",
+      "title": "Restart Your Windows Laptop",
+      "rationale": "A simple restart can often resolve temporary glitches and refresh system processes that might be causing the issue.",
+      "action": "Please restart your Windows laptop. Go to Start > Power > Restart.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "The laptop restarts successfully.",
+      "if_fails_next": "check_windows_updates"
+    },
+    {
+      "id": "check_windows_updates",
+      "title": "Check for and Install Windows Updates",
+      "rationale": "Outdated operating system components can lead to various issues. Installing the latest updates can provide bug fixes and improved compatibility.",
+      "action": "Go to Start > Settings > Windows Update. Click 'Check for updates' and install any available updates. You may need to restart your laptop after installing updates.",
+      "os": "Windows",
+      "commands": [],
+      "expect": "Windows updates are checked and installed, and the laptop is restarted if necessary.",
+      "if_fails_next": "check_device_manager"
+    },
+    {
+      "id": "check_device_manager",
+      "title": "Check Device Manager for Hardware Issues",
+      "rationale": "If the issue is related to a hardware component (like Wi-Fi, keyboard, mouse), Device Manager can show if there are driver problems or conflicts.",
+      "action": "Right-click the Start button and select 'Device Manager'. Look for any devices with a yellow exclamation mark or a red 'X'. If you find any, right-click on them and try 'Update driver' or 'Uninstall device' (then restart your laptop to reinstall).",
+      "os": "Windows",
+      "commands": [],
+      "expect": "No devices with warning signs in Device Manager, or problematic drivers are updated/reinstalled.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Have you recently installed any new software or hardware?",
+    "Did you make any changes to your system settings before this issue started?",
+    "Is this the first time you've encountered this problem?"
+  ],
+  "diagnostics_to_collect": [
+    "Exact error messages, if any.",
+    "Screenshots or videos of the issue.",
+    "Details about what 'it' is and what you were trying to do when it failed."
+  ],
+  "resolution_criteria": [
+    "The specific component or function that was not working is now fully operational."
+  ],
+  "escalation_criteria": [
+    "If the issue persists after following all troubleshooting steps.",
+    "If the problem requires physical repair or advanced technical expertise."
+  ],
+  "safety_notes": [
+    "Always back up important data before performing major system changes.",
+    "If troubleshooting involves hardware, ensure the device is powered off and unplugged."
+  ],
+  "sources": [
+    "RAG-source"
+  ],
+  "assumptions": [
+    "The user is referring to a technical issue on their Windows laptop.",
+    "The user has basic computer literacy."
+  ],
+  "confidence": 0.5
+}

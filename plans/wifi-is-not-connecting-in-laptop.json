@@ -1,0 +1,136 @@
+{
+  "issue_summary": "The user's Windows laptop is unable to connect to Wi-Fi.",
+  "likely_causes": [
+    "Wi-Fi is accidentally turned off or in Airplane mode.",
+    "The router is experiencing a temporary glitch or is down.",
+    "An incorrect Wi-Fi password is being entered.",
+    "The laptop is too far from the router or experiencing signal interference.",
+    "Outdated or corrupted network adapter drivers.",
+    "Temporary software glitch on the laptop's operating system."
+  ],
+  "plan_overview": [
+    "Verify basic Wi-Fi settings and Airplane mode on the laptop.",
+    "Restart the Wi-Fi router and the laptop to clear temporary glitches.",
+    "Assess the physical environment for signal strength and proximity to the router.",
+    "Confirm the Wi-Fi password for accuracy.",
+    "Utilize Windows' built-in network troubleshooter for automated diagnosis.",
+    "Update or reinstall the network adapter drivers."
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Check Wi-Fi and Airplane Mode Settings",
+      "rationale": "Often, Wi-Fi is simply turned off or Airplane mode is enabled, preventing any connection. This is a quick and easy first check to rule out common user-side settings issues.",
+      "action": "Verify that Wi-Fi is enabled and Airplane mode is disabled in your Windows settings. Look for the Wi-Fi icon in the taskbar or system tray.",
+      "os": "Windows",
+      "commands": [
+        "Windows 10: Click the internet icon (network/Wi-Fi symbol) in the bottom-right corner of the taskbar. Ensure the 'Wi-Fi' box is blue (indicating it's on) and 'Airplane mode' is off.",
+        "Windows 11: Click the Network, Sound, or Battery icon in the bottom-right corner of the taskbar. In the Quick Settings panel, ensure the 'Wi-Fi' toggle is on and 'Airplane mode' is off. If Wi-Fi is off, click 'Manage Wi-Fi connections' and select your network, then click 'Connect'."
+      ],
+      "expect": "The Wi-Fi toggle is on, and Airplane mode is off. You should see available Wi-Fi networks.",
+      "if_fails_next": "S2"
+    },
+    {
+      "id": "S2",
+      "title": "Reboot Router and Laptop",
+      "rationale": "A simple reboot can resolve temporary glitches in both the router (which manages your internet connection) and the laptop's network stack, clearing any transient software issues.",
+      "action": "First, reboot your Wi-Fi router by unplugging its power cable, waiting for 10-15 seconds, and then plugging it back in. Wait a few minutes for the router to fully restart and its indicator lights to stabilize. After the router is back online, reboot your laptop.",
+      "os": "Any",
+      "commands": [
+        "Router: Unplug the power cable from the back of your Wi-Fi router. Wait 10-15 seconds. Plug the power cable back in.",
+        "Laptop (Windows): Click the 'Start' button, then 'Power', and select 'Restart'."
+      ],
+      "expect": "The router's indicator lights return to their normal operating state (e.g., power, internet, Wi-Fi lights are solid or blinking as usual). The laptop restarts successfully.",
+      "if_fails_next": "S3"
+    },
+    {
+      "id": "S3",
+      "title": "Move Laptop Closer to Router and Check Signal",
+      "rationale": "Weak Wi-Fi signals due to distance, physical obstructions (like walls), or interference can prevent a stable connection. Moving closer can help determine if signal strength is the issue. Trying different frequency bands (2.4 GHz vs 5 GHz) can also help if one is congested or incompatible.",
+      "action": "Move your laptop to an area that is within 10-15 feet of your router and free of major obstructions. Try to connect to your Wi-Fi network again. If your router broadcasts both 2.4 GHz and 5 GHz networks, try connecting to the other band if one isn't working.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The Wi-Fi signal strength improves, and the laptop is able to connect to the network.",
+      "if_fails_next": "S4"
+    },
+    {
+      "id": "S4",
+      "title": "Verify Wi-Fi Password",
+      "rationale": "An incorrect Wi-Fi password is a very common reason for connection failure. Passwords are case-sensitive and can be complex, leading to typos.",
+      "action": "Double-check the Wi-Fi password for your network. Ensure you are entering it correctly, paying close attention to uppercase/lowercase letters, numbers, and special characters. If you're unsure, the password is often printed on a sticker on your router or in your internet service provider's documentation.",
+      "os": "Any",
+      "commands": [],
+      "expect": "The laptop successfully connects to the Wi-Fi network after entering the correct password.",
+      "if_fails_next": "S5"
+    },
+    {
+      "id": "S5",
+      "title": "Run Windows Network Troubleshooter",
+      "rationale": "Windows includes built-in diagnostic tools that can automatically detect and often fix common network connectivity problems, or at least provide useful diagnostic information.",
+      "action": "Use the Windows Network Troubleshooter to identify and attempt to resolve any underlying network issues on your laptop.",
+      "os": "Windows",
+      "commands": [
+        "Windows 10: Go to 'Start' > 'Settings' > 'Network & Internet' > 'Status'. Under 'Change your network settings', click 'Network troubleshooter'. Follow the on-screen prompts.",
+        "Windows 11: Go to 'Start' > 'Settings' > 'Network & internet' > 'Advanced network settings'. Under 'More settings', click 'Network troubleshooter'. Follow the on-screen prompts."
+      ],
+      "expect": "The troubleshooter identifies and potentially fixes the issue, or provides specific diagnostic information about why the connection is failing.",
+      "if_fails_next": "S6"
+    },
+    {
+      "id": "S6",
+      "title": "Update or Reinstall Network Adapter Drivers",
+      "rationale": "Outdated, corrupted, or incompatible network adapter drivers are a frequent cause of Wi-Fi connectivity problems. Updating or reinstalling them can resolve these software conflicts.",
+      "action": "Access Device Manager, locate your Wi-Fi adapter, and attempt to update its driver. If updating doesn't resolve the issue, try uninstalling the driver and then restarting your laptop, which will prompt Windows to automatically reinstall a generic or compatible driver.",
+      "os": "Windows",
+      "commands": [
+        "1. Open Device Manager: Right-click the 'Start' button and select 'Device Manager'.",
+        "2. Expand 'Network adapters'.",
+        "3. Right-click your Wi-Fi adapter (it might have 'Wireless', 'Wi-Fi', or '802.11' in its name, e.g., 'Intel(R) Dual Band Wireless-AC 7260').",
+        "4. Select 'Update driver'. Choose 'Search automatically for updated driver software'. Follow any prompts.",
+        "5. If updating doesn't work or no update is found, right-click the Wi-Fi adapter again and select 'Uninstall device'. Confirm the uninstallation (do NOT check 'Delete the driver software for this device' unless specifically instructed by advanced troubleshooting).",
+        "6. Restart your laptop. Windows will attempt to automatically reinstall the driver upon reboot."
+      ],
+      "expect": "The network adapter driver is updated or reinstalled, and the Wi-Fi connection issue is resolved.",
+      "if_fails_next": null
+    }
+  ],
+  "quick_checks": [
+    "Is the Wi-Fi light on your router illuminated and stable?",
+    "Can other devices (e.g., smartphone, tablet) connect to the same Wi-Fi network successfully?",
+    "Is an Ethernet cable currently connected to your laptop? (If so, disconnect it to ensure Wi-Fi is being used)."
+  ],
+  "diagnostics_to_collect": [
+    "A screenshot of your Wi-Fi settings showing available networks (if any) and the state of the Wi-Fi toggle.",
+    "Any specific error messages displayed when attempting to connect to Wi-Fi.",
+    "The exact model of your laptop and the Wi-Fi adapter (found in Device Manager).",
+    "The results or summary provided by the Windows Network Troubleshooter."
+  ],
+  "resolution_criteria": [
+    "The laptop successfully connects to the desired Wi-Fi network.",
+    "The user can browse the internet and access network resources without interruption."
+  ],
+  "escalation_criteria": [
+    "None of the provided troubleshooting steps resolve the Wi-Fi connection issue.",
+    "The Wi-Fi adapter is not visible in Device Manager even after attempting driver reinstallation and rebooting.",
+    "Other devices also cannot connect to the Wi-Fi network, indicating a potential issue with the router or internet service provider (ISP).",
+    "The user is uncomfortable performing any of the suggested steps or requires further assistance."
+  ],
+  "safety_notes": [
+    "When rebooting the router, ensure you only unplug the power cable, not other cables like Ethernet or phone lines.",
+    "Exercise caution when making changes in Device Manager; only interact with the network adapter as instructed.",
+    "If you are unsure about any step, stop and ask for clarification."
+  ],
+  "sources": [
+    "RAG-source (Reboot router and laptop)",
+    "RAG-source (Move laptop closer, 2.4/5 GHz bands, run troubleshooting software)",
+    "RAG-source (Check Wi-Fi on/off, Airplane mode for Windows 10/11)",
+    "RAG-source (General troubleshooting steps, common causes)"
+  ],
+  "assumptions": [
+    "The user has administrative privileges on their Windows laptop.",
+    "The user knows their Wi-Fi network name (SSID) and password.",
+    "The Wi-Fi router is generally functional and providing a signal to other devices (if applicable).",
+    "The laptop's Wi-Fi hardware (network adapter) is not physically damaged."
+  ],
+  "confidence": 5.0
+}
